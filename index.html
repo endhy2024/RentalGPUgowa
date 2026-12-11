@@ -115,7 +115,7 @@ body:not(.full) .gate{display:none!important}
 <div><div class="k">Waktu blok (dtk)</div><input type="number" id="bt" step="1" value="190"></div>
 <div><div class="k">Biaya pool (%)</div><input type="number" id="fee" step="0.1" value="1"></div></div><div class="note" id="kk"></div></div>
 <div class="card"><div class="k">Asumsi harga PRL ($)</div><div class="chips" id="chips"></div><label><input type="checkbox" id="onlyP" checked> profit saja</label><div class="note">Harga PRL per koin yang dipakai untuk menghitung Kotor, Selisih, dan Impas. Pilih "Harga pasar" untuk memakai harga live.</div></div>
-<div class="grid"><div class="card"><div class="k">Ketuk GPU untuk isi kalkulator &middot; kolom Salad = replika aktif</div><div class="scroll"><table><thead><tr><th>GPU</th><th>VRAM</th><th>Salad</th><th>PRL/hari</th><th>Kotor</th><th>Sewa 24j</th><th>Selisih</th><th>Impas</th><th>@Pasar</th></tr></thead><tbody id="tb"></tbody></table></div><div class="note">A = impas di harga PRL ≤ $1,5 (aman di rate terendah) · B = butuh harga PRL lebih tinggi · Impas = harga PRL minimum agar tidak rugi · Salad = jumlah replika aktif terdeteksi.</div></div>
+<div class="grid"><div class="card"><div class="k">Pilih GPU untuk isi kalkulator &middot; kolom Salad = replika aktif</div><div class="scroll"><table><thead><tr><th>GPU</th><th>VRAM</th><th>Salad</th><th>PRL/hari</th><th>Kotor</th><th>Sewa 24j</th><th>Selisih</th><th>Impas</th><th>@Pasar</th></tr></thead><tbody id="tb"></tbody></table></div><div class="note">A = impas di harga PRL ≤ $1,5 (aman di rate terendah) · B = butuh harga PRL lebih tinggi · Impas = harga PRL minimum agar tidak rugi · Salad = jumlah replika aktif terdeteksi.</div></div>
 <div class="card"><div class="k">Kalkulator</div>
 <div class="row2"><select id="ex" style="width:auto"><option>Gate</option><option>CoinEx</option><option>Kraken</option><option>Coinbase</option></select><button class="chip" id="rf">Harga live</button><label><input type="checkbox" id="auto"> auto 15 dtk</label></div>
 <div class="row2" style="margin-top:6px"><button type="button" class="chip" id="syncCalc">Sinkron Salad + Pool</button><label><input type="checkbox" id="liveSync"> auto-isi live</label></div>
@@ -131,15 +131,15 @@ body:not(.full) .gate{display:none!important}
     </div>
     <div>
       <div style="font-size:15px;font-weight:700;letter-spacing:.03em">MULAI MENAMBANG</div>
-      <div class="sub">Langkah mudah menambang Pearl Coin &amp; cairkan ke Rupiah/USDT</div>
+      <div class="sub">Langkah mudah menambang Pearl Coin &amp; Tukar ke Rupiah/USDT</div>
     </div>
   </div>
   <div class="mm-grid" id="rl1"></div>
   
 </div>
 <div class="card" id="vid"><div class="k">Video tutorial</div><div id="vl"></div></div>
-<div class="card" id="bayar"><div class="k">Pembayaran &amp; dukungan</div><div class="note" id="pay" style="margin-top:8px"></div></div>
-<div class="note">Estimasi, bukan jaminan profit atau nasihat keuangan. Pembayaran tidak dapat dikembalikan.</div>
+<div class="card" id="bayar"><div class="k">Donasi &amp; Dukungan</div><div class="note" id="pay" style="margin-top:8px"></div></div>
+<div class="note">Estimasi, bukan jaminan profit atau nasihat keuangan. Donasi tidak dapat dikembalikan.</div>
 <footer style="text-align:center;margin:14px 0 6px;padding-top:64px"><nav style="font-size:13px;line-height:2"><a href="./">Beranda</a> · <a href="tentang.html">Tentang</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Kebijakan Privasi</a> · <span class="kwrap" id="kw"><a href="kontak.html">Kontak</a></span></nav><div class="note">© 2026 Rental GPU Gowa</div></footer>
 
 <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="Perbesar Kode QR">
