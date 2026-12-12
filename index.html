@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Sewa & Pool Real-Time</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #162033;
+      --border: #24324a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    select, input, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    select, input {
+      padding: 8px 10px;
+      width: 100%;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button.primary {
+      background: #0284c7;
+      border-color: #0ea5e9;
+      color: #fff;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: auto;
+      margin: 0;
+    }
+
+    .replica-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .replica-item {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .replica-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .replica-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.92rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .info { color: var(--accent); }
+    .warn-text { color: var(--amber); }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card">
+      <div class="header-top">
+        <h1>Kalkulator Sewa & Pool Real-Time</h1>
+        <span id="statusBadge" class="badge warn">Mode Manual / Menunggu Sinkron</span>
+      </div>
+
+      <div id="statusSummary" class="status-bar">
+        <span>0 replika aktif</span>
+        <span>·</span>
+        <span>Sewa: $0.0000/jam</span>
+        <span>·</span>
+        <span>Pool 1j: 0.00 TH/s</span>
+      </div>
+
+      <div class="controls-row">
+        <button id="btnSyncNow" class="primary" type="button">Sinkron Sekarang</button>
+        <button id="btnAddReplica" type="button">+ Tambah Replika</button>
+        <button id="btnResetSample" class="ghost" type="button">Isi Contoh 2 Replika</button>
+
+        <label class="checkbox-label">
+          <input id="autoSyncCheck" type="checkbox" checked />
+          Auto 15 dtk
+        </label>
+
+        <label class="checkbox-label">
+          <input id="autoPoolCheck" type="checkbox" checked />
+          Auto-isi Pool
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="header-top">
+        <h2>Rincian Sewa & Jenis GPU per Replika</h2>
+        <span id="totalHourlyBadge" class="info" style="font-weight: 700;">Total: $0.0000/jam</span>
+      </div>
+
+      <div id="replicaList" class="replica-list"></div>
+
+      <div class="note">
+        Patokan biaya memakai <strong>jenis GPU</strong> dan <strong>tarif sewa per jam ($/jam)</strong> per replika agar tetap akurat saat rotasi GPU cepat terjadi.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Parameter Pool & Perhitungan</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="hashratePoolInput">Hashrate Pool (TH/s)</label>
+          <input id="hashratePoolInput" type="number" step="0.01" min="0" value="95.70" />
+        </div>
+
+        <div class="field">
+          <label for="activeHoursInput">Jam Aktif / Hari</label>
+          <input id="activeHoursInput" type="number" step="1" min="1" max="24" value="24" />
+        </div>
+
+        <div class="field">
+          <label for="coinPriceInput">Harga Koin / PRL ($)</label>
+          <input id="coinPriceInput" type="number" step="0.0001" min="0" value="1.6237" />
+        </div>
+
+        <div class="field">
+          <label for="yieldPerThDayInput">Hasil / TH/s / Hari (Koin)</label>
+          <input id="yieldPerThDayInput" type="number" step="0.000001" min="0" value="0.009052" />
+        </div>
+
+        <div class="field">
+          <label for="feePercentInput">Fee Exchange / Withdraw (%)</label>
+          <input id="feePercentInput" type="number" step="0.1" min="0" max="100" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="sourcePresetSelect">Sumber Data Sinkronisasi</label>
+          <select id="sourcePresetSelect">
+            <option value="local_hook">Window Hook / Endpoint Lokal</option>
+            <option value="demo_sim">Simulasi Data Live (Demo)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-list">
+        <div class="summary-row">
+          <span class="summary-label">Total Sewa / Jam</span>
+          <span id="outSewaJam" class="summary-value">$0,0000</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Sewa / Hari</span>
+          <span id="outSewaHari" class="summary-value">$0,00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Estimasi Koin / Hari (Net Pool)</span>
+          <span id="outKoinHari" class="summary-value info">0,0000</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Kotor / Hari</span>
+          <span id="outKotorHari" class="summary-value info">$0,00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Bersih / Hari</span>
+          <span id="outBersihHari" class="summary-value">$0,00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Bersih / 30 Hari</span>
+          <span id="outBersih30Hari" class="summary-value">$0,00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Harga Impas (Break-Even)</span>
+          <span id="outImpasHarga" class="summary-value warn-text">$0,0000</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const GPU_OPTIONS = [
+      "RTX 5070",
+      "RTX 4090",
+      "RTX 4070 Ti Super",
+      "RTX 3090",
+      "RTX 3080",
+      "RTX A5000",
+      "GPU Lainnya"
+    ];
+
+    const state = {
+      replicas: [
+        { id: "rep-1", name: "Replika 1", gpu: "RTX 5070", hourlyRate: 0.0577 },
+        { id: "rep-2", name: "Replika 2", gpu: "RTX 5070", hourlyRate: 0.0577 }
+      ],
+      poolHashrateTh: 95.70,
+      activeHours: 24,
+      coinPrice: 1.6237,
+      yieldPerThDay: 0.009052,
+      feePercent: 0,
+      autoSync: true,
+      autoPool: true,
+      sourceMode: "local_hook",
+      lastSyncText: "Belum tersinkron"
+    };
+
+    const els = {
+      statusBadge: document.getElementById("statusBadge"),
+      statusSummary: document.getElementById("statusSummary"),
+      totalHourlyBadge: document.getElementById("totalHourlyBadge"),
+      replicaList: document.getElementById("replicaList"),
+      btnSyncNow: document.getElementById("btnSyncNow"),
+      btnAddReplica: document.getElementById("btnAddReplica"),
+      btnResetSample: document.getElementById("btnResetSample"),
+      autoSyncCheck: document.getElementById("autoSyncCheck"),
+      autoPoolCheck: document.getElementById("autoPoolCheck"),
+      hashratePoolInput: document.getElementById("hashratePoolInput"),
+      activeHoursInput: document.getElementById("activeHoursInput"),
+      coinPriceInput: document.getElementById("coinPriceInput"),
+      yieldPerThDayInput: document.getElementById("yieldPerThDayInput"),
+      feePercentInput: document.getElementById("feePercentInput"),
+      sourcePresetSelect: document.getElementById("sourcePresetSelect"),
+      outSewaJam: document.getElementById("outSewaJam"),
+      outSewaHari: document.getElementById("outSewaHari"),
+      outKoinHari: document.getElementById("outKoinHari"),
+      outKotorHari: document.getElementById("outKotorHari"),
+      outBersihHari: document.getElementById("outBersihHari"),
+      outBersih30Hari: document.getElementById("outBersih30Hari"),
+      outImpasHarga: document.getElementById("outImpasHarga")
+    };
+
+    function formatUsd(val, decimals = 2) {
+      const num = Number.isFinite(val) ? val : 0;
+      const absStr = Math.abs(num).toFixed(decimals).replace(".", ",");
+      return `${num < 0 ? "-" : ""}$${absStr}`;
+    }
+
+    function formatNum(val, decimals = 4) {
+      const num = Number.isFinite(val) ? val : 0;
+      return num.toFixed(decimals).replace(".", ",");
+    }
+
+    function getTotalHourlyRate() {
+      return state.replicas.reduce((sum, rep) => {
+        const rate = parseFloat(rep.hourlyRate);
+        return sum + (Number.isFinite(rate) && rate > 0 ? rate : 0);
+      }, 0);
+    }
+
+    function renderReplicas() {
+      els.replicaList.innerHTML = "";
+
+      if (state.replicas.length === 0) {
+        els.replicaList.innerHTML = `
+          <div class="replica-meta">Belum ada replika terdaftar. Klik "+ Tambah Replika" untuk menambahkan.</div>
+        `;
+        return;
+      }
+
+      state.replicas.forEach((rep, index) => {
+        const item = document.createElement("div");
+        item.className = "replica-item";
+
+        const gpuOptionsHtml = GPU_OPTIONS.map((gpu) => {
+          const selected = rep.gpu === gpu ? "selected" : "";
+          return `<option value="${gpu}" ${selected}>${gpu}</option>`;
+        }).join("");
+
+        item.innerHTML = `
+          <div>
+            <input
+              type="text"
+              aria-label="Nama Replika ${index + 1}"
+              value="${rep.name}"
+              data-field="name"
+              data-id="${rep.id}"
+            />
+            <div class="replica-meta">ID: ${rep.id}</div>
+          </div>
+
+          <div>
+            <select aria-label="Jenis GPU ${index + 1}" data-field="gpu" data-id="${rep.id}">
+              ${gpuOptionsHtml}
+            </select>
+            <div class="replica-meta">Jenis GPU patokan</div>
+          </div>
+
+          <div style="display: flex; gap: 6px; align-items: flex-start;">
+            <div style="flex: 1;">
+              <input
+                type="number"
+                step="0.0001"
+                min="0"
+                aria-label="Tarif Sewa per Jam ${index + 1}"
+                value="${rep.hourlyRate}"
+                data-field="hourlyRate"
+                data-id="${rep.id}"
+              />
+              <div class="replica-meta">$/jam (${formatUsd(rep.hourlyRate * state.activeHours, 2)}/hari)</div>
+            </div>
+            <button type="button" class="ghost" data-action="remove" data-id="${rep.id}" title="Hapus replika">✕</button>
+          </div>
+        `;
+
+        els.replicaList.appendChild(item);
+      });
+    }
+
+    function calculateAndRender() {
+      const totalHourly = getTotalHourlyRate();
+      const activeHours = Math.max(0, parseFloat(state.activeHours) || 0);
+      const sewaHari = totalHourly * activeHours;
+
+      const poolTh = Math.max(0, parseFloat(state.poolHashrateTh) || 0);
+      const yieldPerTh = Math.max(0, parseFloat(state.yieldPerThDay) || 0);
+      const coinPrice = Math.max(0, parseFloat(state.coinPrice) || 0);
+      const feeRatio = Math.min(1, Math.max(0, (parseFloat(state.feePercent) || 0) / 100));
+
+      const koinHariNet = poolTh * yieldPerTh * (1 - feeRatio);
+      const kotorHari = koinHariNet * coinPrice;
+      const bersihHari = kotorHari - sewaHari;
+      const bersih30Hari = bersihHari * 30;
+
+      const impasHarga = koinHariNet > 0 ? sewaHari / koinHariNet : 0;
+
+      els.totalHourlyBadge.textContent = `Total: ${formatUsd(totalHourly, 4)}/jam`;
+      els.outSewaJam.textContent = formatUsd(totalHourly, 4);
+      els.outSewaHari.textContent = formatUsd(sewaHari, 2);
+      els.outKoinHari.textContent = formatNum(koinHariNet, 4);
+      els.outKotorHari.textContent = formatUsd(kotorHari, 2);
+
+      els.outBersihHari.textContent = formatUsd(bersihHari, 2);
+      els.outBersihHari.className = `summary-value ${bersihHari >= 0 ? "pos" : "neg"}`;
+
+      els.outBersih30Hari.textContent = formatUsd(bersih30Hari, 2);
+      els.outBersih30Hari.className = `summary-value ${bersih30Hari >= 0 ? "pos" : "neg"}`;
+
+      els.outImpasHarga.textContent = koinHariNet > 0 ? formatUsd(impasHarga, 4) : "N/A";
+
+      els.statusSummary.innerHTML = `
+        <span><strong>${state.replicas.length}</strong> replika aktif</span>
+        <span>·</span>
+        <span>Sewa: <strong>${formatUsd(totalHourly, 4)}/jam</strong></span>
+        <span>·</span>
+        <span>Pool 1j: <strong>${formatNum(poolTh, 2)} TH/s</strong></span>
+        <span>·</span>
+        <span>${state.lastSyncText}</span>
+      `;
+    }
+
+    /**
+     * Hook opsional untuk menghubungkan data eksternal dari aplikasi utama/worker:
+     * window.updateLiveMonitorData({
+     *   replicas: [{ id, name, gpu, hourlyRate }],
+     *   poolHashrateTh: 95.7,
+     *   coinPrice: 1.6237
+     * })
+     */
+    window.updateLiveMonitorData = function (payload = {}) {
+      if (Array.isArray(payload.replicas)) {
+        state.replicas = payload.replicas.map((r, idx) => ({
+          id: r.id || `rep-${idx + 1}`,
+          name: r.name || `Replika ${idx + 1}`,
+          gpu: r.gpu || "GPU Lainnya",
+          hourlyRate: Number.isFinite(parseFloat(r.hourlyRate)) ? parseFloat(r.hourlyRate) : 0
+        }));
+      }
+
+      if (state.autoPool && Number.isFinite(parseFloat(payload.poolHashrateTh))) {
+        state.poolHashrateTh = parseFloat(payload.poolHashrateTh);
+        els.hashratePoolInput.value = state.poolHashrateTh;
+      }
+
+      if (Number.isFinite(parseFloat(payload.coinPrice))) {
+        state.coinPrice = parseFloat(payload.coinPrice);
+        els.coinPriceInput.value = state.coinPrice;
+      }
+
+      const now = new Date();
+      state.lastSyncText = `Sync ${now.toLocaleTimeString("id-ID", { hour12: false })}`;
+      els.statusBadge.textContent = "Live Terhubung";
+      els.statusBadge.className = "badge";
+
+      renderReplicas();
+      calculateAndRender();
+    };
+
+    function syncData() {
+      if (state.sourceMode === "demo_sim") {
+        const sampleGpus = ["RTX 5070", "RTX 4090", "RTX 3090", "RTX 4070 Ti Super"];
+        const updatedReplicas = state.replicas.map((rep, idx) => {
+          const pickedGpu = sampleGpus[(idx + Math.floor(Math.random() * sampleGpus.length)) % sampleGpus.length];
+          const baseRate = pickedGpu === "RTX 4090" ? 0.089 : pickedGpu === "RTX 5070" ? 0.0577 : 0.048;
+          return {
+            ...rep,
+            gpu: pickedGpu,
+            hourlyRate: Number((baseRate * (0.95 + Math.random() * 0.1)).toFixed(4))
+          };
+        });
+
+        const simPool = Number((88 + Math.random() * 18).toFixed(2));
+        window.updateLiveMonitorData({
+          replicas: updatedReplicas,
+          poolHashrateTh: state.autoPool ? simPool : state.poolHashrateTh
+        });
+        return;
+      }
+
+      // Jika ada data global yang disuntikkan oleh halaman induk/script lain
+      if (window.__LIVE_MONITOR_PAYLOAD__) {
+        window.updateLiveMonitorData(window.__LIVE_MONITOR_PAYLOAD__);
+      } else {
+        const now = new Date();
+        state.lastSyncText = `Cek ${now.toLocaleTimeString("id-ID", { hour12: false })}`;
+        calculateAndRender();
+      }
+    }
+
+    // Event listeners rincian replika
+    els.replicaList.addEventListener("input", (e) => {
+      const target = e.target;
+      const id = target.getAttribute("data-id");
+      const field = target.getAttribute("data-field");
+      if (!id || !field) return;
+
+      const rep = state.replicas.find((item) => item.id === id);
+      if (!rep) return;
+
+      if (field === "name") {
+        rep.name = target.value;
+      } else if (field === "hourlyRate") {
+        rep.hourlyRate = parseFloat(target.value) || 0;
+        calculateAndRender();
+      }
+    });
+
+    els.replicaList.addEventListener("change", (e) => {
+      const target = e.target;
+      const id = target.getAttribute("data-id");
+      const field = target.getAttribute("data-field");
+      if (id && field === "gpu") {
+        const rep = state.replicas.find((item) => item.id === id);
+        if (rep) {
+          rep.gpu = target.value;
+          calculateAndRender();
+        }
+      }
+    });
+
+    els.replicaList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action='remove']");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      state.replicas = state.replicas.filter((item) => item.id !== id);
+      renderReplicas();
+      calculateAndRender();
+    });
+
+    // Event listeners kontrol utama
+    els.btnAddReplica.addEventListener("click", () => {
+      const nextNum = state.replicas.length + 1;
+      state.replicas.push({
+        id: `rep-${Date.now()}`,
+        name: `Replika ${nextNum}`,
+        gpu: "RTX 5070",
+        hourlyRate: 0.0577
+      });
+      renderReplicas();
+      calculateAndRender();
+    });
+
+    els.btnResetSample.addEventListener("click", () => {
+      state.replicas = [
+        { id: "rep-1", name: "Replika 1", gpu: "RTX 5070", hourlyRate: 0.0577 },
+        { id: "rep-2", name: "Replika 2", gpu: "RTX 5070", hourlyRate: 0.0577 }
+      ];
+      renderReplicas();
+      calculateAndRender();
+    });
+
+    els.btnSyncNow.addEventListener("click", syncData);
+
+    els.autoPoolCheck.addEventListener("change", (e) => {
+      state.autoPool = e.target.checked;
+    });
+
+    els.sourcePresetSelect.addEventListener("change", (e) => {
+      state.sourceMode = e.target.value;
+    });
+
+    // Event listeners input parameter pool & perhitungan
+    els.hashratePoolInput.addEventListener("input", (e) => {
+      state.poolHashrateTh = parseFloat(e.target.value) || 0;
+      calculateAndRender();
+    });
+
+    els.activeHoursInput.addEventListener("input", (e) => {
+      state.activeHours = parseFloat(e.target.value) || 0;
+      renderReplicas();
+      calculateAndRender();
+    });
+
+    els.coinPriceInput.addEventListener("input", (e) => {
+      state.coinPrice = parseFloat(e.target.value) || 0;
+      calculateAndRender();
+    });
+
+    els.yieldPerThDayInput.addEventListener("input", (e) => {
+      state.yieldPerThDay = parseFloat(e.target.value) || 0;
+      calculateAndRender();
+    });
+
+    els.feePercentInput.addEventListener("input", (e) => {
+      state.feePercent = parseFloat(e.target.value) || 0;
+      calculateAndRender();
+    });
+
+    // Interval sinkronisasi otomatis setiap 15 detik
+    setInterval(() => {
+      if (state.autoSyncCheck.checked) {
+        syncData();
+      }
+    }, 15000);
+
+    // Render awal
+    renderReplicas();
+    calculateAndRender();
+  </script>
+</body>
+</html>
