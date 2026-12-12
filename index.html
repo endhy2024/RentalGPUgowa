@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Realtime Jam & GPU Salad</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #0e1626;
+      --panel-2: #131f35;
+      --line: #21324d;
+      --text: #e6edf7;
+      --muted: #8fa1bc;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .live-strip {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(143, 161, 188, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .live-strip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, button {
+      font: inherit;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .replica-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .replica-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: #0369a1;
+      border-color: #0284c7;
+      color: #fff;
+    }
+
+    button.subtle {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .metric-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(143, 161, 188, 0.1);
+      font-size: 0.92rem;
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-name {
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-cyan { color: var(--cyan); }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-amber { color: var(--amber); }
+
+    .rincian-jam {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: grid;
+      gap: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <div id="liveBar" class="live-strip">
+        <span>Live: <strong>2 replika</strong></span>
+        <span>·</span>
+        <span>Pool 1j <strong>93.62 TH/s</strong></span>
+        <span>·</span>
+        <span><strong>$0,1154/jam</strong></span>
+        <span>·</span>
+        <span class="c-green">sehat</span>
+      </div>
+
+      <div class="field">
+        <label for="poolHashInput">HASHRATE REALTIME (TH/S)</label>
+        <input id="poolHashInput" type="number" step="0.01" min="0" value="93.62" />
+      </div>
+
+      <div class="field">
+        <label for="activeHoursInput">DURASI REALTIME / JAM (SEWA MENIT → JAM)</label>
+        <input id="activeHoursInput" type="number" step="0.05" min="0.01" max="24" value="1" />
+      </div>
+
+      <div class="field">
+        <label>JENIS GPU & SEWA REALTIME ($/JAM) PER REPLIKA</label>
+        <div id="replicaContainer"></div>
+        <div class="btn-row">
+          <button id="addRepBtn" type="button" class="primary">+ Replika GPU Salad</button>
+          <button id="syncPresetBtn" type="button" class="subtle">Reset 2 Replika ($0,1154/jam)</button>
+        </div>
+        <div id="rincianJamList" class="rincian-jam"></div>
+      </div>
+
+      <div class="field">
+        <label for="totalSewaJamInput">TOTAL SEWA REALTIME ($/JAM)</label>
+        <input id="totalSewaJamInput" type="number" step="0.0001" min="0" value="0.1154" readonly />
+      </div>
+
+      <div class="field">
+        <label for="feeInput">FEE EXCHANGE / WITHDRAW (%)</label>
+        <input id="feeInput" type="number" step="0.1" min="0" max="100" value="0" />
+      </div>
+
+      <div class="field">
+        <label for="hargaPrlInput">HARGA PRL ($)</label>
+        <input id="hargaPrlInput" type="number" step="0.0001" min="0" value="1.6235" />
+      </div>
+
+      <div class="field">
+        <label for="hasilPerThInput">EST. HASIL / TH/S / HARI ($)</label>
+        <input id="hasilPerThInput" type="number" step="0.0001" min="0" value="0.0147" />
+      </div>
+
+      <div class="metric-list">
+        <div class="metric-row">
+          <span class="metric-name">PRL / hari (net pool)</span>
+          <span id="outPrlHari" class="metric-val">0,8474</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Kotor / jam</span>
+          <span id="outKotorJam" class="metric-val c-cyan">$0,0574</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Sewa / jam (realtime)</span>
+          <span id="outSewaJam" class="metric-val">$0,1154</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Bersih / jam (realtime)</span>
+          <span id="outBersihJam" class="metric-val c-red">-$0,0580</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Bersih / periode jam aktif</span>
+          <span id="outBersihPeriode" class="metric-val c-red">-$0,0580</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Impas harga PRL</span>
+          <span id="outImpasPrl" class="metric-val c-amber">$3,2683</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tarif referensi per jam ($/jam) sesuai jenis GPU di Salad (bisa diubah manual kapan saja)
+    const SALAD_GPU_RATES = {
+      "RTX 5070": 0.0577,
+      "RTX 5060 Ti": 0.0420,
+      "RTX 4090": 0.0950,
+      "RTX 4080 Super": 0.0720,
+      "RTX 4070 Ti Super": 0.0580,
+      "RTX 4070": 0.0460,
+      "RTX 3090": 0.0520,
+      "RTX 3080": 0.0410,
+      "RTX A5000": 0.0640,
+      "GPU Lainnya": 0.0500
+    };
+
+    const state = {
+      poolHash: 93.62,
+      activeHours: 1, // patokan realtime jam (misal 1 jam, atau 0.25 untuk 15 menit, 0.5 untuk 30 menit)
+      feePct: 0,
+      hargaPrl: 1.6235,
+      hasilPerThHariUsd: 0.0147,
+      replicas: [
+        { id: "r1", name: "Replika 1", gpu: "RTX 5070", ratePerHour: 0.0577 },
+        { id: "r2", name: "Replika 2", gpu: "RTX 5070", ratePerHour: 0.0577 }
+      ]
+    };
+
+    const els = {
+      liveBar: document.getElementById("liveBar"),
+      poolHashInput: document.getElementById("poolHashInput"),
+      activeHoursInput: document.getElementById("activeHoursInput"),
+      replicaContainer: document.getElementById("replicaContainer"),
+      rincianJamList: document.getElementById("rincianJamList"),
+      totalSewaJamInput: document.getElementById("totalSewaJamInput"),
+      feeInput: document.getElementById("feeInput"),
+      hargaPrlInput: document.getElementById("hargaPrlInput"),
+      hasilPerThInput: document.getElementById("hasilPerThInput"),
+      addRepBtn: document.getElementById("addRepBtn"),
+      syncPresetBtn: document.getElementById("syncPresetBtn"),
+      outPrlHari: document.getElementById("outPrlHari"),
+      outKotorJam: document.getElementById("outKotorJam"),
+      outSewaJam: document.getElementById("outSewaJam"),
+      outBersihJam: document.getElementById("outBersihJam"),
+      outBersihPeriode: document.getElementById("outBersihPeriode"),
+      outImpasPrl: document.getElementById("outImpasPrl")
+    };
+
+    function fmtUsd(n, dec = 2) {
+      const val = Number.isFinite(n) ? n : 0;
+      const sign = val < 0 ? "-" : "";
+      return `${sign}$${Math.abs(val).toFixed(dec).replace(".", ",")}`;
+    }
+
+    function fmtNum(n, dec = 4) {
+      const val = Number.isFinite(n) ? n : 0;
+      return val.toFixed(dec).replace(".", ",");
+    }
+
+    function getTotalSewaPerJam() {
+      return state.replicas.reduce((acc, r) => {
+        const v = parseFloat(r.ratePerHour);
+        return acc + (Number.isFinite(v) && v >= 0 ? v : 0);
+      }, 0);
+    }
+
+    function renderReplicas() {
+      els.replicaContainer.innerHTML = "";
+      const gpuNames = Object.keys(SALAD_GPU_RATES);
+
+      state.replicas.forEach((rep, idx) => {
+        const card = document.createElement("div");
+        card.className = "replica-card";
+
+        const optionsHtml = gpuNames
+          .map((g) => `<option value="${g}" ${rep.gpu === g ? "selected" : ""}>${g}</option>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="replica-head">
+            <span><strong>${rep.name}</strong></span>
+            ${state.replicas.length > 1 ? `<button type="button" class="subtle" data-remove="${rep.id}">Hapus</button>` : ""}
+          </div>
+          <div class="row-2">
+            <div>
+              <select data-gpu="${rep.id}" aria-label="Jenis GPU ${idx + 1}">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div>
+              <input
+                type="number"
+                step="0.0001"
+                min="0"
+                data-rate="${rep.id}"
+                value="${rep.ratePerHour}"
+                aria-label="Sewa per jam ${idx + 1}"
+              />
+            </div>
+          </div>
+        `;
+        els.replicaContainer.appendChild(card);
+      });
+    }
+
+    function renderRincianJam(totalSewaJam, jamAktif) {
+      const menit = Math.round(jamAktif * 60);
+      els.rincianJamList.innerHTML = state.replicas
+        .map((r) => {
+          const rate = parseFloat(r.ratePerHour) || 0;
+          const biayaMenit = rate / 60;
+          const biayaDurasi = rate * jamAktif;
+          return `<div>• ${r.name} (<strong>${r.gpu}</strong>): $${rate.toFixed(4)}/jam · $${biayaMenit.toFixed(5)}/mnt · ${fmtUsd(biayaDurasi, 4)} (${menit} mnt)</div>`;
+        })
+        .join("");
+    }
+
+    function recalc() {
+      const totalSewaJam = getTotalSewaPerJam();
+      const jamAktif = Math.max(0.01, parseFloat(state.activeHours) || 1);
+      const poolHash = Math.max(0, parseFloat(state.poolHash) || 0);
+      const feeRatio = Math.min(1, Math.max(0, (parseFloat(state.feePct) || 0) / 100));
+      const hargaPrl = Math.max(0.0001, parseFloat(state.hargaPrl) || 1.6235);
+      const hasilPerThHariUsd = Math.max(0, parseFloat(state.hasilPerThHariUsd) || 0);
+
+      els.totalSewaJamInput.value = totalSewaJam.toFixed(4);
+
+      // Hasil pool berbasis jam (bukan harian)
+      const kotorHariUsd = poolHash * hasilPerThHariUsd * (1 - feeRatio);
+      const kotorJamUsd = kotorHariUsd / 24;
+      const prlHariNet = kotorHariUsd / hargaPrl;
+
+      const bersihJamUsd = kotorJamUsd - totalSewaJam;
+      const bersihPeriodeUsd = bersihJamUsd * jamAktif;
+
+      // Harga PRL impas berdasarkan rasio biaya sewa/jam vs hasil koin/jam
+      const prlPerJamNet = prlHariNet / 24;
+      const impasPrl = prlPerJamNet > 0 ? totalSewaJam / prlPerJamNet : 0;
+
+      els.outPrlHari.textContent = fmtNum(prlHariNet, 4);
+      els.outKotorJam.textContent = fmtUsd(kotorJamUsd, 4);
+      els.outSewaJam.textContent = fmtUsd(totalSewaJam, 4);
+
+      els.outBersihJam.textContent = fmtUsd(bersihJamUsd, 4);
+      els.outBersihJam.className = `metric-val ${bersihJamUsd >= 0 ? "c-green" : "c-red"}`;
+
+      els.outBersihPeriode.textContent = fmtUsd(bersihPeriodeUsd, 4);
+      els.outBersihPeriode.className = `metric-val ${bersihPeriodeUsd >= 0 ? "c-green" : "c-red"}`;
+
+      els.outImpasPrl.textContent = prlPerJamNet > 0 ? fmtUsd(impasPrl, 4) : "N/A";
+
+      els.liveBar.innerHTML = `
+        <span>Live: <strong>${state.replicas.length} replika</strong></span>
+        <span>·</span>
+        <span>Pool 1j <strong>${fmtNum(poolHash, 2)} TH/s</strong></span>
+        <span>·</span>
+        <span><strong>${fmtUsd(totalSewaJam, 4)}/jam</strong></span>
+        <span>·</span>
+        <span class="c-green">sehat</span>
+      `;
+
+      renderRincianJam(totalSewaJam, jamAktif);
+    }
+
+    els.replicaContainer.addEventListener("change", (e) => {
+      const gpuId = e.target.getAttribute("data-gpu");
+      if (gpuId) {
+        const rep = state.replicas.find((x) => x.id === gpuId);
+        if (rep) {
+          rep.gpu = e.target.value;
+          rep.ratePerHour = SALAD_GPU_RATES[rep.gpu] ?? rep.ratePerHour;
+          renderReplicas();
+          recalc();
+        }
+      }
+    });
+
+    els.replicaContainer.addEventListener("input", (e) => {
+      const rateId = e.target.getAttribute("data-rate");
+      if (rateId) {
+        const rep = state.replicas.find((x) => x.id === rateId);
+        if (rep) {
+          rep.ratePerHour = parseFloat(e.target.value) || 0;
+          recalc();
+        }
+      }
+    });
+
+    els.replicaContainer.addEventListener("click", (e) => {
+      const remId = e.target.getAttribute("data-remove");
+      if (remId && state.replicas.length > 1) {
+        state.replicas = state.replicas.filter((x) => x.id !== remId);
+        renderReplicas();
+        recalc();
+      }
+    });
+
+    els.addRepBtn.addEventListener("click", () => {
+      const nextIndex = state.replicas.length + 1;
+      const defaultGpu = "RTX 5070";
+      state.replicas.push({
+        id: `r-${Date.now()}`,
+        name: `Replika ${nextIndex}`,
+        gpu: defaultGpu,
+        ratePerHour: SALAD_GPU_RATES[defaultGpu]
+      });
+      renderReplicas();
+      recalc();
+    });
+
+    els.syncPresetBtn.addEventListener("click", () => {
+      state.replicas = [
+        { id: "r1", name: "Replika 1", gpu: "RTX 5070", ratePerHour: 0.0577 },
+        { id: "r2", name: "Replika 2", gpu: "RTX 5070", ratePerHour: 0.0577 }
+      ];
+      renderReplicas();
+      recalc();
+    });
+
+    els.poolHashInput.addEventListener("input", (e) => {
+      state.poolHash = parseFloat(e.target.value) || 0;
+      recalc();
+    });
+
+    els.activeHoursInput.addEventListener("input", (e) => {
+      state.activeHours = parseFloat(e.target.value) || 1;
+      recalc();
+    });
+
+    els.feeInput.addEventListener("input", (e) => {
+      state.feePct = parseFloat(e.target.value) || 0;
+      recalc();
+    });
+
+    els.hargaPrlInput.addEventListener("input", (e) => {
+      state.hargaPrl = parseFloat(e.target.value) || 1.6235;
+      recalc();
+    });
+
+    els.hasilPerThInput.addEventListener("input", (e) => {
+      state.hasilPerThHariUsd = parseFloat(e.target.value) || 0;
+      recalc();
+    });
+
+    // Hook update data live dari luar jika diperlukan
+    window.setLivePoolAndReplicas = function ({ poolHash, replicas, hargaPrl } = {}) {
+      if (Number.isFinite(parseFloat(poolHash))) {
+        state.poolHash = parseFloat(poolHash);
+        els.poolHashInput.value = state.poolHash;
+      }
+      if (Number.isFinite(parseFloat(hargaPrl))) {
+        state.hargaPrl = parseFloat(hargaPrl);
+        els.hargaPrlInput.value = state.hargaPrl;
+      }
+      if (Array.isArray(replicas) && replicas.length > 0) {
+        state.replicas = replicas.map((r, i) => ({
+          id: r.id || `r-${i + 1}`,
+          name: r.name || `Replika ${i + 1}`,
+          gpu: r.gpu || "RTX 5070",
+          ratePerHour: Number.isFinite(parseFloat(r.ratePerHour)) ? parseFloat(r.ratePerHour) : 0.0577
+        }));
+        renderReplicas();
+      }
+      recalc();
+    };
+
+    renderReplicas();
+    recalc();
+  </script>
+</body>
+</html>
