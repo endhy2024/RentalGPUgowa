@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Rental GPU Gowa</title>
 <meta name="description" content="Kalkulator estimasi profit sewa GPU Salad untuk menambang Pearl (PRL): harga sewa, hashrate, selisih harian, dan harga impas.">
 <meta name="color-scheme" content="only dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://quantus.herominers.com https://safe.trade https://api.salad.com https://*.workers.dev https://pearl.herominers.com https://api.gateio.ws https://api.coinex.com https://api.kraken.com https://api.exchange.coinbase.com https://api.coingecko.com https://api.mexc.com https://api.mainnet-beta.solana.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://quantus.herominers.com https://neb.herominers.com https://parano1d.herominers.com https://safe.trade https://api.salad.com https://*.workers.dev https://pearl.herominers.com https://api.gateio.ws https://api.coinex.com https://api.kraken.com https://api.exchange.coinbase.com https://api.coingecko.com https://api.mexc.com https://api.mainnet-beta.solana.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f17"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{box-sizing:border-box}:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0b0f17;--card:#111827;--line:#1f2a3d;--tx:#e5e7eb;--mut:#8b97ab;--g:#34d399;--r:#f87171;--y:#fbbf24;--c:#22d3ee}
 @media not all{:root{--bg:#f3f5f9;--card:#fff;--line:#d9e0ec;--tx:#111827;--mut:#5b6678;--g:#059669;--r:#dc2626;--y:#b45309;--c:#0e7490}}
@@ -73,25 +73,61 @@ body{background:radial-gradient(1200px 500px at 10% -10%,rgba(34,211,238,.10),tr
 .coinsw button img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff}
 .coinsw button[aria-pressed=true]{color:var(--tx);border-color:var(--c);background:rgba(34,211,238,.10)}
 .coinnote{font-size:11px;color:var(--mut);margin:-4px 2px 10px;line-height:1.4}
-body.coin-QTC [data-coin="PRL"]{display:none!important}body:not(.coin-QTC) [data-coin="QTC"]{display:none!important}
-/* tema Quantus: dominan oranye */
-body.coin-QTC{--bg:#0d0907;--card:#171009;--line:#3b2414;--mut:#b6a090;--c:#ff7a2f;--kg:linear-gradient(150deg,rgba(255,122,47,.22),rgba(194,65,12,.14) 50%,rgba(255,179,71,.18));--kb:linear-gradient(135deg,#ff7a2f,#ffb347,#ea580c);background:radial-gradient(1200px 500px at 10% -10%,rgba(255,122,47,.18),transparent),radial-gradient(900px 420px at 100% 110%,rgba(234,88,12,.12),transparent),var(--bg)}
-body.coin-QTC .site-hero{border-color:rgba(255,122,47,.45);background:radial-gradient(600px 220px at 85% 15%,rgba(255,122,47,.18),transparent),linear-gradient(145deg,rgba(23,16,9,.97),rgba(13,9,7,.98));box-shadow:0 12px 30px rgba(234,88,12,.14)}
-body.coin-QTC .hero-logo-wrap{background:radial-gradient(circle at 35% 30%,rgba(255,122,47,.28),rgba(13,9,7,.85));border-color:rgba(255,122,47,.5);box-shadow:0 0 22px rgba(255,122,47,.28)}
-body.coin-QTC .hero-title{text-shadow:0 0 18px rgba(255,122,47,.35)}
-body.coin-QTC .coinsw{border-color:rgba(255,122,47,.35)}
-body.coin-QTC .coinsw button[aria-pressed=true]{border-color:#ff7a2f;background:linear-gradient(135deg,rgba(255,122,47,.28),rgba(234,88,12,.14));color:#ffe1cc;box-shadow:0 0 18px rgba(255,122,47,.30)}
-body.coin-QTC .mm-wrap>button.mm-mon-btn,body.coin-QTC .mm-one .mm-wrap+.mm-wrap{border-color:rgba(255,122,47,.45)}
+body.coin-QTC [data-coin="PRL"],body.coin-NEB [data-coin="PRL"],body.coin-NOID [data-coin="PRL"],body:not(.coin-QTC) [data-coin="QTC"],body:not(.coin-NEB) [data-coin="NEB"],body:not(.coin-NOID) [data-coin="NOID"]{display:none!important}body.coin-NEB #qCard,body.coin-NOID #qCard{display:none}.coinsw{flex-wrap:wrap}.coinsw button{flex:1 1 calc(50% - 8px)}
+/* tema Quantus: amber lembut, nyaman di mata */
+body.coin-QTC{--bg:#0f0c0a;--card:#1a1512;--line:#352b22;--mut:#b3a698;--c:#e9b872;--kg:linear-gradient(150deg,rgba(233,184,114,.14),rgba(160,100,50,.08) 50%,rgba(233,184,114,.10));--kb:linear-gradient(135deg,#e9b872,#f3d3a0,#d79a52);background:radial-gradient(1100px 480px at 12% -10%,rgba(233,184,114,.10),transparent),radial-gradient(900px 420px at 100% 110%,rgba(160,100,50,.08),transparent),var(--bg)}
+body.coin-QTC .site-hero{border-color:rgba(233,184,114,.28);background:radial-gradient(600px 220px at 85% 15%,rgba(233,184,114,.10),transparent),linear-gradient(145deg,rgba(26,21,18,.97),rgba(15,12,10,.98));box-shadow:0 10px 26px rgba(0,0,0,.28)}
+body.coin-QTC .hero-logo-wrap{background:radial-gradient(circle at 35% 30%,rgba(233,184,114,.18),rgba(15,12,10,.85));border-color:rgba(233,184,114,.32);box-shadow:0 0 16px rgba(233,184,114,.14)}
+body.coin-QTC .hero-title{text-shadow:none}
+body.coin-QTC .coinsw{border-color:rgba(233,184,114,.22)}
+body.coin-QTC .coinsw button[aria-pressed=true]{border-color:#e9b872;background:linear-gradient(135deg,rgba(233,184,114,.18),rgba(160,100,50,.10));color:#f6e6cf;box-shadow:0 0 12px rgba(233,184,114,.16)}
+body.coin-QTC .mm-wrap>button.mm-mon-btn,body.coin-QTC .mm-one .mm-wrap+.mm-wrap{border-color:rgba(233,184,114,.32)}
 body.coin-QTC .v.c,body.coin-QTC .chip.on{color:var(--c)}
-:is(body.coin-QTC) :is(.mm-btn,.mm-go){background:linear-gradient(135deg,#ff7a2f,#ffb347);color:#2a1204}
-body.coin-QTC .chip.hit-btn{background:linear-gradient(135deg,#ff7a2f,#ffb347) padding-box,conic-gradient(from var(--a,0deg),#ff7a2f,#ffb347,#fbbf24,#ea580c,#ff7a2f) border-box;color:#2a1204}
-body.coin-QTC .sal-prog>i{background:linear-gradient(90deg,#ff7a2f,#ffb347)}
-body.coin-QTC :is(.mm-box,.sal-card,.pay-row){border-color:rgba(255,122,47,.42)}
-body.coin-QTC .mm-panel{border-color:rgba(255,122,47,.45)}
-body.coin-QTC .copy-btn{border-color:rgba(255,122,47,.5);background:rgba(255,122,47,.14)}
-body.coin-QTC :is(tr.sel,#rec .rr.sel){background:rgba(255,122,47,.12)}
-body.coin-QTC .tsal{background:rgba(255,122,47,.18)}
-body.coin-QTC .mm-ico{background:rgba(255,122,47,.12);border-color:rgba(255,122,47,.35)}
+:is(body.coin-QTC) :is(.mm-btn,.mm-go){background:linear-gradient(135deg,#e9b872,#f3d3a0);color:#2a1a08}
+body.coin-QTC .chip.hit-btn{background:linear-gradient(135deg,#e9b872,#f3d3a0) padding-box,conic-gradient(from var(--a,0deg),#e9b872,#f3d3a0,#d79a52,#e9b872) border-box;color:#2a1a08}
+body.coin-QTC .sal-prog>i{background:linear-gradient(90deg,#d79a52,#e9b872)}
+body.coin-QTC :is(.mm-box,.sal-card,.pay-row){border-color:rgba(233,184,114,.28)}
+body.coin-QTC .mm-panel{border-color:rgba(233,184,114,.30)}
+body.coin-QTC .copy-btn{border-color:rgba(233,184,114,.38);background:rgba(233,184,114,.10)}
+body.coin-QTC :is(tr.sel,#rec .rr.sel){background:rgba(233,184,114,.09)}
+body.coin-QTC .tsal{background:rgba(233,184,114,.12)}
+body.coin-QTC .mm-ico{background:rgba(233,184,114,.09);border-color:rgba(233,184,114,.26)}
+/* tema NEB: dominan hijau */
+body.coin-NEB{--bg:#07110b;--card:#0d1a11;--line:#173a22;--mut:#9bb5a3;--c:#22c55e;--kg:linear-gradient(150deg,rgba(34,197,94,.22),rgba(21,128,61,.14) 50%,rgba(134,239,172,.18));--kb:linear-gradient(135deg,#22c55e,#86efac,#16a34a);background:radial-gradient(1200px 500px at 10% -10%,rgba(34,197,94,.18),transparent),radial-gradient(900px 420px at 100% 110%,rgba(22,163,74,.12),transparent),var(--bg)}
+body.coin-NEB .site-hero{border-color:rgba(34,197,94,.45);background:radial-gradient(600px 220px at 85% 15%,rgba(34,197,94,.18),transparent),linear-gradient(145deg,rgba(13,26,17,.97),rgba(7,17,11,.98));box-shadow:0 12px 30px rgba(22,163,74,.14)}
+body.coin-NEB .hero-logo-wrap{background:radial-gradient(circle at 35% 30%,rgba(34,197,94,.28),rgba(7,17,11,.85));border-color:rgba(34,197,94,.5);box-shadow:0 0 22px rgba(34,197,94,.28)}
+body.coin-NEB .hero-title{text-shadow:0 0 18px rgba(34,197,94,.35)}
+body.coin-NEB .coinsw{border-color:rgba(34,197,94,.35)}
+body.coin-NEB .coinsw button[aria-pressed=true]{border-color:#22c55e;background:linear-gradient(135deg,rgba(34,197,94,.28),rgba(22,163,74,.14));color:#d9ffe6;box-shadow:0 0 18px rgba(34,197,94,.30)}
+body.coin-NEB .mm-wrap>button.mm-mon-btn,body.coin-NEB .mm-one .mm-wrap+.mm-wrap{border-color:rgba(34,197,94,.45)}
+body.coin-NEB .v.c,body.coin-NEB .chip.on{color:var(--c)}
+:is(body.coin-NEB) :is(.mm-btn,.mm-go){background:linear-gradient(135deg,#22c55e,#86efac);color:#04200c}
+body.coin-NEB .chip.hit-btn{background:linear-gradient(135deg,#22c55e,#86efac) padding-box,conic-gradient(from var(--a,0deg),#22c55e,#86efac,#a3e635,#16a34a,#22c55e) border-box;color:#04200c}
+body.coin-NEB .sal-prog>i{background:linear-gradient(90deg,#22c55e,#86efac)}
+body.coin-NEB :is(.mm-box,.sal-card,.pay-row){border-color:rgba(34,197,94,.42)}
+body.coin-NEB .mm-panel{border-color:rgba(34,197,94,.45)}
+body.coin-NEB .copy-btn{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.14)}
+body.coin-NEB :is(tr.sel,#rec .rr.sel){background:rgba(34,197,94,.12)}
+body.coin-NEB .tsal{background:rgba(34,197,94,.18)}
+body.coin-NEB .mm-ico{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35)}
+/* tema NOID: dominan ungu */
+body.coin-NOID{--bg:#0d0714;--card:#150d20;--line:#2e1a46;--mut:#b3a0c4;--c:#a855f7;--kg:linear-gradient(150deg,rgba(168,85,247,.22),rgba(107,33,168,.14) 50%,rgba(216,180,254,.18));--kb:linear-gradient(135deg,#a855f7,#d8b4fe,#7e22ce);background:radial-gradient(1200px 500px at 10% -10%,rgba(168,85,247,.18),transparent),radial-gradient(900px 420px at 100% 110%,rgba(126,34,206,.12),transparent),var(--bg)}
+body.coin-NOID .site-hero{border-color:rgba(168,85,247,.45);background:radial-gradient(600px 220px at 85% 15%,rgba(168,85,247,.18),transparent),linear-gradient(145deg,rgba(21,13,32,.97),rgba(13,7,20,.98));box-shadow:0 12px 30px rgba(126,34,206,.14)}
+body.coin-NOID .hero-logo-wrap{background:radial-gradient(circle at 35% 30%,rgba(168,85,247,.28),rgba(13,7,20,.85));border-color:rgba(168,85,247,.5);box-shadow:0 0 22px rgba(168,85,247,.28)}
+body.coin-NOID .hero-title{text-shadow:0 0 18px rgba(168,85,247,.35)}
+body.coin-NOID .coinsw{border-color:rgba(168,85,247,.35)}
+body.coin-NOID .coinsw button[aria-pressed=true]{border-color:#a855f7;background:linear-gradient(135deg,rgba(168,85,247,.28),rgba(126,34,206,.14));color:#f3e8ff;box-shadow:0 0 18px rgba(168,85,247,.30)}
+body.coin-NOID .mm-wrap>button.mm-mon-btn,body.coin-NOID .mm-one .mm-wrap+.mm-wrap{border-color:rgba(168,85,247,.45)}
+body.coin-NOID .v.c,body.coin-NOID .chip.on{color:var(--c)}
+:is(body.coin-NOID) :is(.mm-btn,.mm-go){background:linear-gradient(135deg,#a855f7,#d8b4fe);color:#1e0836}
+body.coin-NOID .chip.hit-btn{background:linear-gradient(135deg,#a855f7,#d8b4fe) padding-box,conic-gradient(from var(--a,0deg),#a855f7,#d8b4fe,#f0abfc,#7e22ce,#a855f7) border-box;color:#1e0836}
+body.coin-NOID .sal-prog>i{background:linear-gradient(90deg,#a855f7,#d8b4fe)}
+body.coin-NOID :is(.mm-box,.sal-card,.pay-row){border-color:rgba(168,85,247,.42)}
+body.coin-NOID .mm-panel{border-color:rgba(168,85,247,.45)}
+body.coin-NOID .copy-btn{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.14)}
+body.coin-NOID :is(tr.sel,#rec .rr.sel){background:rgba(168,85,247,.12)}
+body.coin-NOID .tsal{background:rgba(168,85,247,.18)}
+body.coin-NOID .mm-ico{background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.35)}
 
 .secbox{margin:6px 0 18px;border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:12px 14px;background:rgba(52,211,153,.06);font-size:12px;line-height:1.5}.secbox-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.secbox-h svg{flex-shrink:0}.secbox-h b{display:block;font-size:14px}.secbox-h small{color:var(--mut);font-size:11px}.secbox ul{margin:0;padding-left:18px;color:var(--tx)}.secbox li{margin:3px 0}.secbox a{color:var(--c)}
 .mm-in{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}
@@ -334,7 +370,7 @@ body:not(.full) #rtCard>:not(.k):not(.mm-locked){display:none}
       </div>
       <div class="hero-info">
         <h1 class="hero-title" id="nm"></h1>
-        <div class="hero-sub">Sewa GPU Salad &times; Pearl (PRL) &amp; Quantus (QTC)</div>
+        <div class="hero-sub">Sewa GPU Salad &times; Pearl (PRL), Quantus (QTC), NEB &amp; NOID</div>
         <div class="hero-badge"><span class="hero-dot"></span><span>GPUMining Node</span></div>
       </div>
     </div>
@@ -1285,10 +1321,10 @@ function setActualThForKey(key, thVal, src){
 }
 
 const EX={Gate:{u:'https://api.gateio.ws/api/v4/spot/order_book?currency_pair=PEARL_USDT&limit=5',m:j=>[j.asks,j.bids]},CoinEx:{u:'https://api.coinex.com/v2/spot/depth?market=PEARLUSDT&limit=5&interval=0',m:j=>[j.data.depth.asks,j.data.depth.bids]},Kraken:{u:'https://api.kraken.com/0/public/Depth?pair=PEARLUSD&count=5',m:j=>{const k=Object.values(j.result)[0];return[k.asks,k.bids]}},Coinbase:{u:'https://api.exchange.coinbase.com/products/PEARL-USD/book?level=2',m:j=>[j.asks,j.bids]},MEXC:{u:'https://api.mexc.com/api/v3/depth?symbol=PEARLUSDT&limit=5',m:j=>[j.asks,j.bids]}};
-async function live(){if(typeof COIN!=='undefined'&&COIN==='QTC')return;const p=$('ex').value;$('st').textContent='memuat...';
+async function live(){if(typeof COIN!=='undefined'&&COIN!=='PRL')return;const p=$('ex').value;$('st').textContent='memuat...';
  for(const n of [p,...Object.keys(EX).filter(k=>k!==p)]){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
   try{const r=await fetch(EX[n].u,{signal:ctl.signal});if(!r.ok)throw 0;const [a,b]=EX[n].m(await readJsonSafe(r));const ask=Math.min(...a.map(v=>+v[0])),bid=Math.max(...b.map(v=>+v[0]));
-   if(!(ask>0))throw 0;if(typeof COIN!=='undefined'&&COIN==='QTC')return;$('mkt').value=((ask+(bid>0?bid:ask))/2).toFixed(4);rec(+$('mkt').value);$('st').textContent='live '+n+' '+new Date().toLocaleTimeString('id-ID');render();return}catch(e){}finally{clearTimeout(t)}}
+   if(!(ask>0))throw 0;if(typeof COIN!=='undefined'&&COIN!=='PRL')return;$('mkt').value=((ask+(bid>0?bid:ask))/2).toFixed(4);rec(+$('mkt').value);$('st').textContent='live '+n+' '+new Date().toLocaleTimeString('id-ID');render();return}catch(e){}finally{clearTimeout(t)}}
  $('st').textContent='gagal, isi manual'}
 $('rf').onclick=live;setInterval(()=>{if($('auto').checked&&!document.hidden)live()},15000);
 ['nh','rw','bt','fee','mkt'].forEach(i=>$(i).oninput=render);
@@ -1375,7 +1411,7 @@ const card=$('qCard');if(!card)return;
 const Q={nh:24.55,rw:0.3,bt:12,fee:2,pr:24.85,mode:'post',m:{}};
 try{Object.assign(Q,JSON.parse(lsGet('qCfg')||'{}'))}catch(_){}
 if(!(Q.pr>5)){Q.pr=24.85;Q.m.pr=0}
-const save=()=>lsSet('qCfg',JSON.stringify(Q));
+const save=()=>{lsSet('qCfg',JSON.stringify(Q));try{saveN()}catch(_){}};
 const QM={"AMD RX 5600 XT":115.2,"AMD RX 5500 XT":73.5,"GTX 1660 Ti":191.3,"GTX 1660 Super":172.6,"GTX 1660":179.0,"GTX 1650 Super":157.8,"GTX 1650":110.3,"RTX 5050 Laptop":249.7,"RTX A1000":120.5,"RTX 5090 Laptop":799.6,"RTX 3050 Ti Laptop":155.3,"RTX 3050 Laptop":124.4,"RTX 3050 6GB Laptop":124.4,"RTX 3080 Ti Laptop":304.3,"RTX 5070 Ti Laptop":490.2,"RTX 5080 Laptop":651.1,"RTX 4090 Laptop":685.9,"RTX 5060 Laptop":302.3,"RTX PRO 4000":689.3,"RTX 4050 Laptop":226.6,"RTX 4060 Laptop":278.6,"RTX 4080 Laptop":582.0,"RTX 3070 Laptop":285.0,"RTX 3070 Ti Laptop":324.3,"RTX 5070 Laptop":409.8,"RTX 3080 Laptop":347.2,"RTX 4070 Laptop":381.9,"RTX 3060 Laptop":230.6,"RTX A6000":365.3,"RTX PRO 6000":1880.0,"RTX PRO 5000":1230.0,"RTX 4090 D":1240.0,"RTX 5090 D":1920.0,"AMD RX 7800 XT":274.5,"AMD RX 7700 XT":245.8,"AMD RX 7600 XT":150.6,"AMD RX 7600":144.8,"AMD RX 6950 XT":355.5,"AMD RX 6900 XT":353.1,"AMD RX 6800 XT":306.6,"AMD RX 9070 XT":324.3,"AMD RX 9070":272.0,"AMD RX 9060 XT":178.0,"AMD RX 9060":100.0,"AMD RX 7900 XTX":438.2,"AMD RX 7900 XT":382.3,"AMD RX 7900 GRE":334.4,"RTX A4500":368.2,"RTX A4000":312.2,"RTX A2000":181.4,"RTX 4000 Ada":171.0,"RTX 2000 Ada":224.3,"Intel Arc B580":110.3,"Intel Arc A750":121.3,"RTX 2080":363.4,"RTX 2070 Super":321.7,"RTX 2070":271.9,"RTX 2060 Super":254.0,"RTX 2060":257.4,"RTX 2050":125.9,"RTX A5000":455.3,"RTX 3070 Ti":411.3,"RTX 3070":382.7,"RTX 3060 Ti":308.3,"RTX 3060":236.2,"RTX 3050":176.6,"RTX 2080 Ti":503.3,"RTX 2080 Super":387.6,"RTX 5090":1810.0,"RTX 4090":1490.0,"RTX 3090":632.9,"RTX 6000 Ada":989.0,"RTX 5080":1080.0,"RTX 5070 Ti":902.9,"RTX 5070":622.8,"RTX 5060 Ti":458.8,"RTX 5060":377.2,"RTX 5050":260.8,"RTX 4060 Ti":408.9,"RTX 4060":297.4,"RTX 3090 Ti":744.9,"RTX 3080 Ti":621.4,"RTX 3080":559.9,"RTX 4080":923.9,"RTX 4070 Ti Super":805.5,"RTX 4070 Ti":747.2,"RTX 4070":542.9};
 const AMDE={};
 const isBw=n=>/^RTX (50\d\d|PRO )/.test(n);
@@ -1409,28 +1445,30 @@ function rq(){
 }
 const num=(...a)=>{for(const v of a){const x=Number(v);if(x>0)return x}return 0};
 async function pullQ(force){
- const got=[];let priceOk=false,srcName='SafeTrade';
+ const T=(COIN==='NEB'||COIN==='NOID')?COIN:'QTC',q=QS[T],M=META[T],got=[];let priceOk=false,srcName='SafeTrade';
+ const host=M.host;
+ const slug=M.slug,pairRe=M.re;
  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
-  const r=await fetch('https://quantus.herominers.com/api/stats',{cache:'no-store',signal:c.signal});clearTimeout(t);
+  const r=await fetch(host+'/api/stats',{cache:'no-store',signal:c.signal});clearTimeout(t);
   if(r.ok){const j=await r.json(),n=j.network||{},lb=j.lastblock||{},cfg=j.config||{};
+   const bt=num(n.difficultyTarget);
+   if(bt>1&&bt<600&&!q.m.bt){q.bt=bt;if(T==='QTC')I.bt.value=bt;got.push('waktu blok')}
    let hs=0;for(const v of [n.networkHashps,lb.networkHashps,j.networkHashps,n.hashrate,n.networkHashrate]){const x=Number(v);if(x>1e9&&x<1e18){hs=x;break}}
-   if(hs>0&&!Q.m.nh){Q.nh=+(hs/1e12).toFixed(2);I.nh.value=Q.nh;got.push('network')}
-   const u=Number(cfg.coinUnits);if(u>0){const rw=num(lb.staticReward,n.staticReward,lb.reward)/u;if(rw>0.01&&rw<100&&!Q.m.rw){Q.rw=+rw.toFixed(4);I.rw.value=Q.rw;got.push('hadiah')}}
-   const bt=num(n.difficultyTarget);if(bt>1&&bt<600&&!Q.m.bt){Q.bt=bt;I.bt.value=bt;got.push('waktu blok')}}
+   if(!(hs>0)&&T!=='QTC'){const d=num(n.difficulty,lb.difficulty),b2=num(n.difficultyTarget,q.bt);if(d>0&&b2>0){const x=d/b2;if(x>1e9&&x<1e18)hs=x}}
+   if(hs>0&&!q.m.nh){q.nh=+(hs/1e12).toFixed(2);if(T==='QTC')I.nh.value=q.nh;got.push('network')}
+   const u=Number(cfg.coinUnits);if(u>0){const rw=num(lb.staticReward,n.staticReward,lb.reward)/u;if(rw>0.01&&rw<1000&&!q.m.rw){q.rw=+rw.toFixed(4);if(T==='QTC')I.rw.value=q.rw;got.push('hadiah')}}}
  }catch(_){}
  {
   const jf=async(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||6000);try{const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)return null;return await r.json()}catch(_){return null}finally{clearTimeout(t)}};
   const pick=j=>{if(!j)return 0;
-   if(Array.isArray(j)){const o=j.find(x=>x&&/^quantus[-_\/]?usdt$/i.test(String(x.symbol||x.market||x.pair||x.name||x.id||'')));return o?num(o.last,o.last_price,o.price,o.ticker&&o.ticker.last):0}
-   const k=Object.keys(j).find(x=>/^quantus[-_\/]?usdt$/i.test(x));
+   if(Array.isArray(j)){const o=j.find(x=>x&&pairRe.test(String(x.symbol||x.market||x.pair||x.name||x.id||'')));return o?num(o.last,o.last_price,o.price,o.ticker&&o.ticker.last):0}
+   const k=Object.keys(j).find(x=>pairRe.test(x));
    if(k){const o=j[k];return num(o&&o.ticker&&o.ticker.last,o&&o.last,o&&o.last_price,o&&o.price)}
    return num(j.ticker&&j.ticker.last,j.last,j.last_price);};
-  let px=0;
-  const urls=['https://safe.trade/api/v2/trade/public/tickers','https://safe.trade/api/v2/trade/public/markets/quantususdt/tickers','https://safe.trade/api/v2/peatio/public/markets/tickers','https://safe.trade/api/v2/peatio/public/markets/quantususdt/tickers','https://safe.trade/api/v2/tickers'];
-  const rs=await Promise.all(urls.map(u=>jf(u,5000).then(pick)));px=rs.find(v=>v>0)||0;
-  srcName='SafeTrade';
-  if(!(px>0)){const g=await jf('https://api.coingecko.com/api/v3/simple/price?ids=quantus&vs_currencies=usd');const v=num(g&&g.quantus&&g.quantus.usd);if(v>5){px=v;srcName='CoinGecko'}}
-  if(px>0&&(force||!Q.m.pr)){Q.pr=px;Q.m.pr=0;I.pr.value=px;got.push('harga '+srcName);priceOk=true}
+  const urls=['https://safe.trade/api/v2/trade/public/tickers','https://safe.trade/api/v2/trade/public/markets/'+slug+'/tickers','https://safe.trade/api/v2/peatio/public/markets/tickers','https://safe.trade/api/v2/peatio/public/markets/'+slug+'/tickers','https://safe.trade/api/v2/tickers'];
+  const rs=await Promise.all(urls.map(u=>jf(u,5000).then(pick)));let px=rs.find(v=>v>0)||0;
+  if(!(px>0)&&T==='QTC'){const g=await jf('https://api.coingecko.com/api/v3/simple/price?ids=quantus&vs_currencies=usd');const v=num(g&&g.quantus&&g.quantus.usd);if(v>5){px=v;srcName='CoinGecko'}}
+  if(px>0&&(force||!q.m.pr)){q.pr=px;q.m.pr=0;if(T==='QTC')I.pr.value=px;got.push('harga '+srcName);priceOk=true}
  }
  src.textContent=got.length?('Otomatis: '+got.join(', ')+' \u00b7 '+new Date().toLocaleTimeString('id-ID')):'Data live belum terbaca, memakai nilai manual/awal.';
  save();rq();pushMain();return{price:priceOk,src:srcName,n:got.length}
@@ -1445,54 +1483,77 @@ function addrBox(o){
  sv.type='button';cp.type='button';ln.href=o.lnk;ln.target='_blank';ln.rel='noopener noreferrer';
  const st=mk('div','mm-hint'),hi=mk('div','mm-hint',o.hint);
  const sync=()=>{const v=lsGet(o.key).trim();st.textContent=v?('Tersimpan lokal: '+v):'Belum ada alamat tersimpan.'};
- sv.onclick=()=>{const v=ad.value.trim();if(v&&!/^qz/i.test(v)){st.textContent='Alamat Quantus harus diawali qz. Periksa lagi, belum disimpan.';return}lsSet(o.key,v);sync()};
+ sv.onclick=()=>{const v=ad.value.trim();if(v&&o.pre&&!o.pre.test(v)){st.textContent=o.preMsg||'Format alamat salah, belum disimpan.';return}lsSet(o.key,v);sync()};
  cp.onclick=()=>{const v=ad.value.trim();if(!v)return;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).catch(()=>{});cp.textContent='Tersalin \u2713';setTimeout(()=>{cp.textContent='Salin'},1500)};
- row.append(sv,cp,ln);box.append(top,ad,row,st,hi);sync();box.dataset.coin='QTC';return box}
-const qBox=addrBox({key:'quantusAddr',logo:'logo-quantus.png',alt:'Logo Quantus',fb:'QTC',title:'Support Wallet \u00b7 Quantus',sub:'Alamat Quantus (qz...) untuk payout pool HeroMiners Quantus',ph:'Alamat Quantus Anda (qz...)',lnk:'https://quantus.herominers.com',lnkT:'Pool Quantus',hint:'Gunakan alamat dari aplikasi Quantus Wallet. Jangan pernah membagikan recovery phrase.'});
-const sBox=addrBox({key:'safetradeAddr',logo:'logo-safetrade.png',alt:'Logo SafeTrade',fb:'SAFE',title:'Support Exchange \u00b7 SafeTrade',sub:'Alamat deposit QTC di SafeTrade untuk jual hasil Quantus',ph:'Alamat deposit QTC SafeTrade (qz...)',lnk:'https://safe.trade',lnkT:'Buka SafeTrade',hint:'Pilih jaringan Quantus saat deposit dan kirim dari wallet Quantus Anda, bukan langsung dari pool.'});
-// ===== Pilihan koin (PRL / Quantus) =====
+ row.append(sv,cp,ln);box.append(top,ad,row,st,hi);sync();box.dataset.coin=o.coin||'QTC';return box}
+const qBox=addrBox({pre:/^qz/i,preMsg:'Alamat Quantus harus diawali qz. Periksa lagi, belum disimpan.',key:'quantusAddr',logo:'logo-quantus.png',alt:'Logo Quantus',fb:'QTC',title:'Support Wallet \u00b7 Quantus',sub:'Alamat Quantus (qz...) untuk payout pool HeroMiners Quantus',ph:'Alamat Quantus Anda (qz...)',lnk:'https://quantus.herominers.com',lnkT:'Pool Quantus',hint:'Gunakan alamat dari aplikasi Quantus Wallet. Jangan pernah membagikan recovery phrase.'});
+const sBox=addrBox({pre:/^qz/i,preMsg:'Alamat Quantus harus diawali qz. Periksa lagi, belum disimpan.',key:'safetradeAddr',logo:'logo-safetrade.png',alt:'Logo SafeTrade',fb:'SAFE',title:'Support Exchange \u00b7 SafeTrade',sub:'Alamat deposit QTC di SafeTrade untuk jual hasil Quantus',ph:'Alamat deposit QTC SafeTrade (qz...)',lnk:'https://safe.trade',lnkT:'Buka SafeTrade',hint:'Pilih jaringan Quantus saat deposit dan kirim dari wallet Quantus Anda, bukan langsung dari pool.'});
+const nBox=addrBox({coin:'NEB',key:'nebAddr',logo:'logo-safetrade.png',alt:'Logo SafeTrade',fb:'SAFE',title:'Support Wallet \u00b7 NEB (SafeTrade)',sub:'Satu alamat saja: alamat deposit NEB di SafeTrade, dipakai untuk payout pool dan jual hasil',ph:'Alamat deposit NEB SafeTrade',lnk:'https://neb.herominers.com',lnkT:'Pool NEB',hint:'Pool: neb.herominers.com (server de.neb.herominers.com:1120). Pakai alamat ini sebagai wallet miner. Pilih jaringan NEB saat mengambil alamat deposit di SafeTrade. Jangan pernah membagikan password atau kode 2FA.'});
+const dBox=addrBox({coin:'NOID',pre:/^o1/i,preMsg:'Alamat NOID biasanya diawali o1. Periksa lagi, belum disimpan.',key:'noidAddr',logo:'logo-safetrade.png',alt:'Logo SafeTrade',fb:'SAFE',title:'Support Wallet \u00b7 NOID (SafeTrade)',sub:'Satu alamat saja: alamat deposit NOID di SafeTrade, dipakai untuk payout pool dan jual hasil',ph:'Alamat deposit NOID SafeTrade (o1...)',lnk:'https://parano1d.herominers.com',lnkT:'Pool NOID',hint:'Pool: parano1d.herominers.com. Pakai alamat ini sebagai wallet miner. Pilih jaringan NOID saat mengambil alamat deposit di SafeTrade. Jangan pernah membagikan password atau kode 2FA.'});
+// ===== Pilihan koin (PRL / Quantus / NEB / NOID) =====
+const QN={nh:2.91,rw:19,bt:56,fee:1,pr:0.25,m:{}};
+try{Object.assign(QN,JSON.parse(lsGet('nCfg')||'{}'))}catch(_){}
+if(!(QN.pr>0)){QN.pr=0.25;QN.m.pr=0}
+const QD={nh:0.53,rw:14.4,bt:29,fee:1,pr:0.12,m:{}};
+try{Object.assign(QD,JSON.parse(lsGet('dCfg')||'{}'))}catch(_){}
+if(!(QD.pr>0)){QD.pr=0.12;QD.m.pr=0}
+const saveN=()=>{lsSet('nCfg',JSON.stringify(QN));lsSet('dCfg',JSON.stringify(QD))};
+const QS={QTC:Q,NEB:QN,NOID:QD};
+const curQ=()=>QS[COIN]||Q;
+const META={
+ QTC:{name:'Quantus',host:'https://quantus.herominers.com',slug:'quantususdt',re:/^quantus[-_\/]?usdt$/i,act:'qtcactualgpu',note:''},
+ NEB:{name:'Neural Engine Byte',host:'https://neb.herominers.com',slug:'nebusdt',re:/^neb[-_\/]?usdt$/i,act:'nebactualgpu',note:'Hashrate NEB per GPU: sebagian dari WhatToMine, sisanya estimasi (sekitar 60% kecepatan Quantus). Ukur di miner Anda lalu isi manual.'},
+ NOID:{name:'Parano1d',host:'https://parano1d.herominers.com',slug:'noidusdt',re:/^noid[-_\/]?usdt$/i,act:'noidactualgpu',note:'NOID hanya untuk GPU RTX seri 30 ke atas (ForgeMiner); GPU lain diberi hashrate 0. Nilai sebagian dari WhatToMine, sisanya estimasi (sekitar 14% kecepatan Quantus). Ukur di miner Anda lalu isi manual.'}};
+const NM={"RTX 5090":1600,"RTX 4090":1020,"RTX 5060 Ti":240,"RTX 4070 Ti Super":320,"RTX 3060 Ti":230,"AMD RX 7900 XTX":250,"RTX 3070":150,"RTX 3090":394,"RTX 5070 Ti":569};
+const NOIDM={"RTX 5090":260,"RTX 4080 Super":120,"RTX 4070 Super":80};
+const noidOk=n=>/^RTX (?:[345]\d{3}|PRO|A\d|\d{4} Ada)/.test(n);
+const noidTh=(g,i)=>NOIDM[g[0]]||(noidOk(g[0])?Math.round((QM[g[0]]||G0[i]*4)*0.14*10)/10:0);
+const nebTh=(g,i)=>NM[g[0]]||Math.round((QM[g[0]]||G0[i]*4)*0.6*10)/10;
 const MAIN=['nh','rw','bt','fee','mkt'],G0=G.map(g=>g[2]);
-const COINS={PRL:{cn:'PRL',hu:'TH/s',nu:'EH/s'},QTC:{cn:'QTC',hu:'MH/s',nu:'TH/s'}};
+const COINS={PRL:{cn:'PRL',hu:'TH/s',nu:'EH/s'},QTC:{cn:'QTC',hu:'MH/s',nu:'TH/s'},NEB:{cn:'NEB',hu:'MH/s',nu:'TH/s'},NOID:{cn:'NOID',hu:'MH/s',nu:'TH/s'}};
 let PRLP=null;
 function pushMain(){
- if(COIN!=='QTC')return;
- $('nh').value=Q.nh;$('rw').value=Q.rw;$('bt').value=Q.bt;$('fee').value=Q.fee;$('mkt').value=Q.pr;
- NH_SRC=Q.m.nh?'manual':'Quantus (HeroMiners)';render();
+ if(COIN==='PRL')return;const q=curQ();
+ $('nh').value=q.nh;$('rw').value=q.rw;$('bt').value=q.bt;$('fee').value=q.fee;$('mkt').value=q.pr;
+ NH_SRC=q.m.nh?'manual':META[COIN].name+' (HeroMiners)';render();
 }
 [['nh','nh'],['rw','rw'],['bt','bt'],['fee','fee'],['mkt','pr']].forEach(([id,k])=>$(id).addEventListener('input',()=>{
- if(COIN!=='QTC')return;
- const v=parseFloat($(id).value);Q[k]=v>0?v:0;Q.m[k]=1;I[k].value=Q[k];save();rq()}));
+ if(COIN==='PRL')return;const q=curQ();
+ const v=parseFloat($(id).value);q[k]=v>0?v:0;q.m[k]=1;if(COIN==='QTC')I[k].value=q[k];save();rq()}));
 // fungsi bawaan dibuat sadar-koin
-saveActualGpu=function(){try{localStorage.setItem(COIN==='QTC'?'qtcactualgpu':ACT_KEY,JSON.stringify(ACTUAL_GPU))}catch(_){}};
+saveActualGpu=function(){try{localStorage.setItem(META[COIN]?META[COIN].act:ACT_KEY,JSON.stringify(ACTUAL_GPU))}catch(_){}};
 {const _g=getActualThForKey;getActualThForKey=function(key,fb){
- if(COIN!=='QTC')return _g(key,fb);
+ if(COIN==='PRL')return _g(key,fb);
  const sv=ACTUAL_GPU[key];if(sv&&Number(sv.th)>0)return{th:Number(sv.th),isActual:true,src:sv.src||'tersimpan',saved:true};
  return{th:Number(fb)||0,isActual:false,src:'base',saved:false}}}
 {const _a=applyLiveToCalc;applyLiveToCalc=function(f){
- if(COIN==='QTC'){const si=$('syncInfo');if(si)si.textContent='Sinkron live Salad/pool hanya untuk PRL. Mode Quantus: isi hashrate manual per GPU.';calcRealtime();return}
+ if(COIN!=='PRL'){const si=$('syncInfo');if(si)si.textContent='Sinkron live Salad/pool hanya untuk PRL. Mode '+(COIN==='QTC'?'Quantus':COIN)+': isi hashrate manual per GPU.';calcRealtime();return}
  return _a(f)}}
-{const _n=pullNetwork;pullNetwork=function(){return COIN==='QTC'?pullQ():_n.apply(this,arguments)}}
+{const _n=pullNetwork;pullNetwork=function(){return COIN!=='PRL'?pullQ():_n.apply(this,arguments)}}
 {const _l=live;live=async function(){
- if(COIN!=='QTC')return _l();
+ if(COIN==='PRL')return _l();
  $('st').textContent='memuat...';
  const r=await pullQ(true);
  $('st').textContent=r&&r.price?('live '+(r.src||'SafeTrade')+' '+new Date().toLocaleTimeString('id-ID')):'gagal, isi manual'};
  $('rf').onclick=live}
 // ganti teks statis secara reversibel
 const SW=new WeakMap();
-const P1=[['Harga PRL','Harga QTC'],['Jaringan Pearl','Jaringan Quantus'],['Network (EH/s)','Network (TH/s)'],['Hashrate Realtime (TH/s)','Hashrate Realtime (MH/s)'],['Isi TH/s sesuai','Isi MH/s sesuai'],['harga PRL saat net nol','harga QTC saat net nol']];
-const P2=[['menambang Pearl Coin','menambang Quantus (QTC)'],['mining Pearl Coin maksimal','mining Quantus maksimal']];
+const SWN=()=>META[COIN]?[META[COIN].name,COIN]:['Quantus','QTC'];
 function swapText(){
+ const [NM2,TK]=SWN();
+ const P1=[['Harga PRL','Harga '+TK],['Jaringan Pearl','Jaringan '+NM2],['Network (EH/s)','Network (TH/s)'],['Hashrate Realtime (TH/s)','Hashrate Realtime (MH/s)'],['Isi TH/s sesuai','Isi MH/s sesuai'],['harga PRL saat net nol','harga '+TK+' saat net nol']];
+ const P2=[['menambang Pearl Coin','menambang '+NM2+' ('+TK+')'],['mining Pearl Coin maksimal','mining '+NM2+' maksimal']];
  const rl=$('rl1'),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const nodes=[];
  while(n=w.nextNode())nodes.push(n);
  nodes.forEach(n=>{
   const el=n.parentElement;if(!el||el.closest('script,style,#qCard,#coinSw,#coinNote,[data-coin]'))return;
-  if(COIN==='QTC'){
+  const r=SW.get(n);if(r&&n.nodeValue===r.n){n.nodeValue=r.o;SW.delete(n)}
+  if(COIN!=='PRL'){
    let t=n.nodeValue;const o=t;
    P1.forEach(([a,b])=>{t=t.split(a).join(b)});
    if(rl&&rl.contains(n))P2.forEach(([a,b])=>{t=t.split(a).join(b)});
    if(t!==o){SW.set(n,{o,n:t});n.nodeValue=t}
-  }else{const r=SW.get(n);if(r&&n.nodeValue===r.n){n.nodeValue=r.o;SW.delete(n)}}
+  }
  })}
 // tandai elemen khusus PRL dan taruh kotak Quantus / SafeTrade di tempatnya
 {
@@ -1505,11 +1566,12 @@ function swapText(){
  if(mon&&mon.nextElementSibling&&mon.nextElementSibling.classList.contains('mm-panel'))mon.nextElementSibling.dataset.coin='PRL';
  pb?pb.after(qBox):card.appendChild(qBox);
  mb?mb.after(sBox):card.appendChild(sBox);
+ qBox.after(nBox);qBox.after(dBox);
  const lp=$('lp');if(lp&&lp.closest('.card'))lp.closest('.card').dataset.coin='PRL';
 }
 // tombol pilihan koin
 const sw=$('coinSw'),note=$('coinNote'),btns={};
-[['PRL','Pearl (PRL)','wallet-pearlet.webp'],['QTC','Quantus (QTC)','logo-quantus.png']].forEach(([c,t,img])=>{
+[['PRL','Pearl (PRL)','wallet-pearlet.webp'],['QTC','Quantus (QTC)','logo-quantus.png'],['NEB','NEB','logo-neb.png'],['NOID','NOID','logo-noid.png']].forEach(([c,t,img])=>{
  const b=document.createElement('button');b.type='button';
  const im=document.createElement('img');im.src=img;im.alt='';im.onerror=()=>im.remove();
  b.append(im,document.createTextNode(t));b.onclick=()=>setCoin(c);sw.appendChild(b);btns[c]=b});
@@ -1517,24 +1579,26 @@ function setCoin(c,init){
  if(c===COIN&&!init)return;
  if(COIN==='PRL')PRLP={v:MAIN.map(id=>$(id).value),man:Object.assign({},MAN),src:NH_SRC,rt:$('rtTh').value,act:ACTUAL_GPU};
  COIN=c;const o=COINS[c];CN=o.cn;HU=o.hu;NU=o.nu;
- G.forEach((g,i)=>{g[2]=c==='QTC'?(QM[g[0]]||G0[i]*4):G0[i]});
- if(c==='QTC'){
-  try{ACTUAL_GPU=JSON.parse(localStorage.getItem('qtcactualgpu')||'{}')||{}}catch(_){ACTUAL_GPU={}}
-  $('nh').value=Q.nh;$('rw').value=Q.rw;$('bt').value=Q.bt;$('fee').value=Q.fee;$('mkt').value=Q.pr;
-  NH_SRC=Q.m.nh?'manual':'Quantus (HeroMiners)';$('rtTh').value='';$('st').textContent='SafeTrade';
+ G.forEach((g,i)=>{g[2]=c==='QTC'?(QM[g[0]]||G0[i]*4):c==='NEB'?nebTh(g,i):c==='NOID'?noidTh(g,i):G0[i]});
+ if(c!=='PRL'){
+  const q=curQ();
+  try{ACTUAL_GPU=JSON.parse(localStorage.getItem(META[c].act)||'{}')||{}}catch(_){ACTUAL_GPU={}}
+  $('nh').value=q.nh;$('rw').value=q.rw;$('bt').value=q.bt;$('fee').value=q.fee;$('mkt').value=q.pr;
+  NH_SRC=q.m.nh?'manual':META[c].name+' (HeroMiners)';$('rtTh').value='';$('st').textContent='SafeTrade';
  }else if(PRLP){
   MAIN.forEach((id,j)=>{$(id).value=PRLP.v[j]});Object.assign(MAN,PRLP.man);NH_SRC=PRLP.src;$('rtTh').value=PRLP.rt;ACTUAL_GPU=PRLP.act;if(!init)$('st').textContent='manual';
  }
- document.body.classList.toggle('coin-QTC',c==='QTC');
+ ['QTC','NEB','NOID'].forEach(k=>document.body.classList.toggle('coin-'+k,c===k));
  Object.keys(btns).forEach(k=>btns[k].setAttribute('aria-pressed',k===c));
- note.hidden=true;note.textContent='';
+ {const mn=META[c]&&META[c].note;note.hidden=!mn;note.textContent=mn||''}
  lsSet('coin',c);swapText();render();rq();
+ if(c==='NEB'||c==='NOID')pullQ();
 }
 
-rq();pullQ();setCoin(lsGet('coin')==='QTC'?'QTC':'PRL',true);setInterval(()=>{if(!document.hidden)rq()},4000);setInterval(()=>{if(!document.hidden)pullQ()},300000);
+rq();pullQ();setCoin(['QTC','NEB','NOID'].includes(lsGet('coin'))?lsGet('coin'):'PRL',true);setInterval(()=>{if(!document.hidden)rq()},4000);setInterval(()=>{if(!document.hidden)pullQ()},300000);
 })();
 </script>
 <script>
-(()=>{let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}const o=m.content||'#0b0f17';new MutationObserver(()=>{m.content=document.body.classList.contains('coin-QTC')?'#0d0907':o}).observe(document.body,{attributes:true,attributeFilter:['class']})})();
+(()=>{let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}const o=m.content||'#0b0f17';new MutationObserver(()=>{m.content=document.body.classList.contains('coin-QTC')?'#0f0c0a':document.body.classList.contains('coin-NEB')?'#07110b':document.body.classList.contains('coin-NOID')?'#0d0714':o}).observe(document.body,{attributes:true,attributeFilter:['class']})})();
 </script>
 </body></html>
