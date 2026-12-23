@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<title>Paket &amp; Cara Daftar | Rental GPU Gowa</title>
+<meta name="description" content="Kalkulator dan dashboard member untuk memilih GPU Salad yang masih masuk akal untuk mining Pearl (PRL), Quantus (QTC), NEB, dan NOID. Lihat paket, cara daftar, dan risikonya.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17"><meta name="color-scheme" content="only dark">
+<meta property="og:title" content="Rental GPU Gowa — Paket &amp; Cara Daftar">
+<meta property="og:description" content="Pilih GPU Salad berdasarkan data live, bukan tebakan. Profit tidak dijamin; risiko ditampilkan sebelum Anda membayar.">
+<meta property="og:type" content="website"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 10% -10%,rgba(34,211,238,.14),transparent),#0b0f17;color:#e5e7eb;font:15px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:16px}
+main{max-width:880px;margin:0 auto}a{color:#22d3ee}.top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:28px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0 0 12px}h2{font-size:21px;margin:0 0 10px}.lead{color:#b6c2d2;font-size:17px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px}
+.card b{font-size:16px}.mut{color:#9ca3af}.price{font-size:24px;font-weight:800;margin:8px 0}.btn{display:block;text-align:center;text-decoration:none;font-weight:800;background:#25D366;color:#06210f;border-radius:999px;padding:12px 16px;margin-top:14px}
+.btn.alt{background:#164e63;color:#e0faff}.risk{border-color:#7f1d1d;background:#1c1116}ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.steps li{margin:10px 0}footer{text-align:center;color:#9ca3af;font-size:13px;margin:28px 0 8px}
+.badge{display:inline-block;border:1px solid #155e75;color:#67e8f9;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:14px}
+</style></head><body><main>
+<div class="top"><b>Rental GPU Gowa</b><span><a href="./">Masuk member</a> · <a href="faq.html">FAQ</a> · <a href="kontak.html">Kontak</a></span></div>
+<span class="badge">Salad × PRL · QTC · NEB · NOID</span>
+<h1>Pilih GPU Salad berdasarkan data, bukan tebakan.</h1>
+<p class="lead">Dashboard member membandingkan harga sewa, hashrate terukur, harga koin live, dan titik impas — supaya Anda tahu GPU mana yang masih masuk akal <em>sebelum</em> saldo sewa terbuang.</p>
+<div class="grid">
+  <section class="card"><b>Kalkulator live</b><p class="mut">Harga koin, network, pool fee, dan tarif Salad dalam satu tabel. Urutkan berdasarkan net atau rasio hasil/sewa.</p></section>
+  <section class="card"><b>Monitor &amp; otomasi terkendali</b><p class="mut">Pantau container Salad dan hashrate pool. Otomasi ganti GPU/recreate hanya aktif bila Anda menyalakannya sendiri.</p></section>
+  <section class="card"><b>Config ke wallet Anda</b><p class="mut">Template Forge/Peak hanya bisa disalin setelah alamat wallet Anda diisi, lalu alamat itu yang dimasukkan ke config.</p></section>
+</div>
+<h2>Paket hasil GPU — harga live</h2>
+<p class="mut">Harga dihitung live dari tarif sewa Salad pilihan Anda — <b>Low</b> (stok lebih tersedia) atau <b>Lowest</b> (lebih murah, stok sering kosong) — hashrate acuan GPU, harga Pearl (bid Gate), network Pearl, dan kurs USDT/IDR. Komisi pengelola <b>10% dari hasil kotor</b>. Paket hanya ditawarkan bila harga Pearl berada <b>di atas ambang impas</b> setelah komisi; di bawah itu pemesanan ditutup sementara. Admin mengonfirmasi stok dan hashrate aktual unit sebelum pembayaran.</p>
+<section class="card" id="quoteBox">
+ <div style="margin-bottom:12px"><b>Tarif sewa:</b> <button type="button" id="tierLow" style="padding:8px 14px;border-radius:999px;border:1px solid #22d3ee;background:#164e63;color:#e0faff;font-weight:800;cursor:pointer">Low · stok tersedia</button> <button type="button" id="tierLowest" style="padding:8px 14px;border-radius:999px;border:1px solid #374151;background:transparent;color:#9ca3af;font-weight:800;cursor:pointer">Lowest · sering kosong</button></div>
+ <label>Jumlah GPU (10–51) <input id="qN" type="number" min="10" max="51" value="10" style="width:90px;padding:8px;border-radius:8px;border:1px solid #374151;background:#0b0f17;color:#e5e7eb"></label>
+ <div id="qStatus" class="mut" style="margin-top:10px">Memuat harga live…</div>
+ <div class="grid" id="qCards"></div>
+ <div id="qList" style="margin-top:12px"></div><div id="qDetail" class="mut"></div>
+</section>
+<section class="card"><h2>Cara daftar</h2><ol class="steps">
+<li>Pilih paket dan hubungi admin.</li>
+<li>Admin mengonfirmasi harga, masa aktif, dan metode pembayaran.</li>
+<li>Kirim bukti pembayaran, terima kode akses, lalu masuk di <a href="./">halaman member</a>.</li>
+</ol><p class="mut">Sudah punya kode? <a href="./">Masuk di sini</a>.</p></section>
+<section class="card risk" style="margin-top:12px"><h2>Risiko, sebelum Anda membayar</h2>
+<ul><li>Profit <b>tidak dijamin</b>. Harga koin, difficulty, stok, dan tarif GPU berubah; hasil bisa lebih kecil dari biaya sewa.</li>
+<li>Angka di dashboard adalah estimasi, bukan nasihat keuangan.</li>
+<li>Jangan pernah memberikan seed phrase atau private key kepada siapa pun, termasuk admin.</li>
+<li>Pembayaran akses tidak dapat dikembalikan — pastikan Anda memahami layanannya. Baca <a href="faq.html">FAQ</a>.</li></ul></section>
+<footer>© 2026 Rental GPU Gowa · <a href="tentang.html">Tentang</a> · <a href="privacy.html">Kebijakan Privasi</a> · <a href="kontak.html">Kontak</a></footer>
+</main>
+<script>
+const WA_NUMBER='6288245093542';
+const GPU=[["RTX PRO 6000", 96, 447.3, 1.6, 1.1], ["RTX PRO 5000", 48, 297.8, 0.533, 0.3], ["RTX PRO 4000", 24, 163.8, 0.207, 0.12], ["RTX 6000 Ada", 48, 264.0, 0.42, 0.23], ["RTX 4000 Ada", 20, 106.3, 0.153, 0.08], ["RTX 2000 Ada", 16, 54.25, 0.11, 0.04], ["RTX A6000", 48, 139.7, 0.273, 0.15], ["RTX A5000", 24, 104.6, 0.143, 0.09], ["RTX A2000", 12, 37.89, 0.103, 0.04], ["RTX 5090", 32, 400.0, 0.367, 0.25], ["RTX 5090 D", 32, 285.0, 0.337, 0.22], ["RTX 5090 Laptop", 24, 189.4, 0.145, 0.1], ["RTX 5080", 16, 247.7, 0.207, 0.15], ["RTX 5080 Laptop", 16, 150.5, 0.112, 0.08], ["RTX 5070 Ti", 16, 201.5, 0.157, 0.1], ["RTX 5070 Ti Laptop", 12, 117.9, 0.083, 0.06], ["RTX 5070", 12, 139.7, 0.12, 0.08], ["RTX 5070 Laptop", 8, 94.07, 0.068, 0.05], ["RTX 5060 Ti", 16, 102.5, 0.098, 0.07], ["RTX 5060 Ti", 8, 102.5, 0.089, 0.068], ["RTX 5060", 8, 84.82, 0.082, 0.065], ["RTX 5060 Laptop", 8, 69.55, 0.051, 0.036], ["RTX 5050", 8, 58.0, 0.045, 0.032], ["RTX 5050 Laptop", 8, 53.61, 0.041, 0.029], ["RTX 4090", 24, 343.4, 0.253, 0.16], ["RTX 4090 D", 24, 309.7, 0.24, 0.15], ["RTX 4090 Laptop", 16, 159.4, 0.105, 0.075], ["RTX 4080", 16, 213.0, 0.163, 0.11], ["RTX 4080 Laptop", 12, 140.6, 0.09, 0.065], ["RTX 4070 Ti Super", 16, 186.8, 0.14, 0.09], ["RTX 4070 Ti", 12, 170.3, 0.12, 0.08], ["RTX 4070", 12, 126.4, 0.102, 0.07], ["RTX 4070 Laptop", 8, 89.35, 0.06, 0.05], ["RTX 4060 Ti", 16, 94.31, 0.1, 0.08], ["RTX 4060 Ti", 8, 94.31, 0.08, 0.065], ["RTX 4060", 8, 66.43, 0.063, 0.05], ["RTX 4060 Laptop", 8, 61.94, 0.047, 0.035], ["RTX 4050 Laptop", 6, 51.94, 0.028, 0.02], ["RTX 3090 Ti", 24, 166.7, 0.14, 0.1], ["RTX 3090", 24, 141.1, 0.127, 0.09], ["RTX 3080 Ti", 12, 142.5, 0.118, 0.08], ["RTX 3080 Ti Laptop", 16, 57.55, 0.063, 0.045], ["RTX 3080", 10, 127.6, 0.092, 0.06], ["RTX 3080 Laptop", 8, 81.87, 0.053, 0.04], ["RTX 3070 Ti", 8, 92.02, 0.078, 0.06], ["RTX 3070 Ti Laptop", 8, 73.45, 0.05, 0.038], ["RTX 3070", 8, 86.75, 0.065, 0.04], ["RTX 3070 Laptop", 8, 65.18, 0.047, 0.035], ["RTX 3060 Ti", 8, 69.98, 0.05, 0.03], ["RTX 3060", 12, 53.92, 0.053, 0.04], ["RTX 3060", 8, 53.92, 0.047, 0.03], ["RTX 3060 Laptop", 6, 51.68, 0.032, 0.023], ["RTX 3050", 8, 38.63, 0.043, 0.03], ["RTX 3050 Ti Laptop", 4, 35.88, 0.022, 0.016], ["RTX 3050 6GB Laptop", 6, 30.16, 0.027, 0.02], ["RTX 3050 Laptop", 4, 30.16, 0.021, 0.016], ["RTX 2080 Ti", 11, 103.8, 0.077, 0.06], ["RTX 2080", 8, 73.57, 0.06, 0.05], ["RTX 2070", 8, 57.33, 0.037, 0.02], ["RTX 2060", 6, 53.66, 0.034, 0.02], ["AMD RX 9070 XT", 16, 148.4, 0.11, 0.07], ["AMD RX 9060 XT", 16, 79.79, 0.075, 0.049], ["AMD RX 7900 XTX", 24, 60.73, 0.1, 0.066], ["AMD RX 7900 XT", 20, 52.54, 0.088, 0.054], ["AMD RX 7800 XT", 16, 35.15, 0.072, 0.042]]; /* [nama,VRAM,TH/s,tarif Low,tarif Lowest] */
+const FEE_KOMISI=0.10, POOL_FEE=0.01;
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+let Q=null,TIER='low';
+async function jget(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function loadQuote(){
+ const st=document.getElementById('qStatus');
+ try{
+  const [book,kursJ,netJ]=await Promise.all([
+   jget('https://api.gateio.ws/api/v4/spot/order_book?currency_pair=PEARL_USDT&limit=5'),
+   jget('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=idr'),
+   jget('https://pearl.herominers.com/api/stats').catch(()=>null)]);
+  const bid=Math.max(...(book.bids||[]).map(x=>+x[0])); const kurs=kursJ.tether.idr;
+  let nh=91.5,rw=2100.92,bt=196,src='network: nilai acuan';
+  if(netJ){const n=netJ.network||{},lb=netJ.lastblock||{},cfg=netJ.config||{},ch=netJ.charts||{};
+   const hs=[n.networkHashps,lb.networkHashps,netJ.networkHashps].map(Number).find(x=>x>1e15&&x<1e24);
+   const units=Number(cfg.coinUnits)||1e8; const r=[lb.staticReward,n.staticReward,lb.reward].map(v=>Number(v)/units).find(x=>x>1&&x<1e7);
+   const b=[ch.difficultyTarget_1d,n.difficultyTarget].map(Number).find(x=>x>30&&x<2000);
+   if(hs)nh=hs/1e18; if(r)rw=r; if(b)bt=b; if(hs||r||b)src='network: HeroMiners live';}
+  if(!(bid>0&&kurs>0))throw 0;
+  const K=rw*(86400/bt)*(1-POOL_FEE)/(nh*1e6); /* PRL per TH/s per hari */
+  Q={bid,kurs,nh,rw,bt,src,K,at:new Date()};
+  renderQuote();
+ }catch(e){st.textContent='Harga live gagal dimuat. Hubungi admin untuk quote terbaru.';document.getElementById('qCards').innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo admin Rental GPU Gowa, saya mau minta quote live paket hasil GPU.')+'">Minta quote via WhatsApp</a>'}
+}
+function renderQuote(){
+ if(!Q)return; const n=Math.min(51,Math.max(10,Math.floor(+document.getElementById('qN').value)||10));
+ const {bid,kurs,K}=Q, tierName=TIER==='low'?'Low':'Lowest';
+ const cand=GPU.map(([nm,v,th,low,lowest])=>{const rentHr=TIER==='low'?low:lowest,rentDay=rentHr*24,grossDay=th*K*bid,be=rentDay/(th*K*(1-FEE_KOMISI));return{n:nm,v,th,rentHr,rentDay,grossDay,be}}).sort((a,b)=>a.be-b.be);
+ const g=cand[0], open=bid>g.be;
+ document.getElementById('qStatus').innerHTML=(open?'<b style="color:#34d399">Paket dibuka</b>':'<b style="color:#f87171">Paket ditutup sementara</b>')+
+  ' · Harga Pearl (bid Gate) $'+bid.toFixed(4)+' · ambang impas $'+g.be.toFixed(4)+' · basis '+g.n+' '+g.v+'GB, hashrate acuan '+g.th+' TH/s, sewa '+tierName+' $'+g.rentHr+'/jam · kurs Rp'+Math.round(kurs).toLocaleString('id-ID')+' · '+Q.src+' · '+Q.at.toLocaleString('id-ID');
+ document.getElementById('qCards').innerHTML=[7,15,30].map(h=>{
+  const bayar=g.rentDay*n*h*kurs, terima=g.grossDay*(1-FEE_KOMISI)*n*h*kurs, komisi=g.grossDay*FEE_KOMISI*n*h*kurs;
+  const msg=open?('Halo admin Rental GPU Gowa, saya mau pesan paket hasil GPU tarif '+tierName+' '+n+' GPU '+h+' hari. Quote live '+Q.at.toLocaleString('id-ID')+': bayar '+rp(bayar)+', basis '+g.n+' '+g.v+'GB, harga Pearl $'+bid.toFixed(4)+' di atas ambang impas $'+g.be.toFixed(4)+', komisi 10% dari hasil kotor. Saya paham hasil mengikuti mining asli dan bisa lebih kecil dari biaya.')
+                  :('Halo admin Rental GPU Gowa, saya mau daftar tunggu paket hasil GPU. Harga Pearl $'+bid.toFixed(4)+' sedang di bawah ambang impas $'+g.be.toFixed(4)+'. Kabari saya bila paket dibuka lagi.');
+  return '<section class="card"><b>'+h+' hari · '+n+' GPU</b><div class="price">'+rp(bayar)+'</div><ul><li>Estimasi diterima (hasil 100%): '+rp(terima)+'</li><li>Skenario hasil 70%: '+rp(terima*.7)+'</li><li>Komisi pengelola 10%: '+rp(komisi)+'</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg)+'">'+(open?'Pesan '+h+' hari via WhatsApp':'Daftar tunggu via WhatsApp')+'</a></section>'}).join('');
+ const prof=cand.map(x=>({...x,netDay:x.grossDay*(1-FEE_KOMISI)-x.rentDay})).filter(x=>x.netDay>0).sort((a,b)=>b.netDay/b.rentDay-a.netDay/a.rentDay);
+ document.getElementById('qList').innerHTML='<b>GPU profit di tarif Low saat ini</b> <span class="mut">(stok dikonfirmasi admin sebelum pembayaran)</span>'+(prof.length?'<ul>'+prof.slice(0,8).map(x=>'<li>'+x.n+' '+x.v+'GB — sewa '+tierName+' $'+x.rentHr+'/jam, estimasi net setelah komisi '+rp(x.netDay*kurs)+'/GPU/hari, ambang impas $'+x.be.toFixed(4)+'</li>').join('')+'</ul>':'<p class="mut">Tidak ada GPU yang profit di tarif Low pada harga Pearl saat ini.</p>')+(open&&bid<g.be*1.10?'<p style="color:#fbbf24"><b>Margin tipis:</b> harga Pearl hanya sedikit di atas ambang impas. Penurunan harga kecil atau downtime bisa membuat paket rugi.</p>':'');
+ document.getElementById('qDetail').textContent='Belum termasuk downtime, perubahan harga/difficulty, spread, dan fee jual/withdraw. Harga final dikonfirmasi admin berdasarkan stok dan hashrate aktual unit sebelum pembayaran. Profit tidak dijamin.';
+}
+document.getElementById('qN').addEventListener('input',renderQuote);
+function setTier(t){TIER=t;const a=document.getElementById('tierLow'),b=document.getElementById('tierLowest');
+ a.style.background=t==='low'?'#164e63':'transparent';a.style.color=t==='low'?'#e0faff':'#9ca3af';a.style.borderColor=t==='low'?'#22d3ee':'#374151';
+ b.style.background=t==='lowest'?'#164e63':'transparent';b.style.color=t==='lowest'?'#e0faff':'#9ca3af';b.style.borderColor=t==='lowest'?'#22d3ee':'#374151';
+ renderQuote()}
+document.getElementById('tierLow').addEventListener('click',()=>setTier('low'));
+document.getElementById('tierLowest').addEventListener('click',()=>setTier('lowest'));
+loadQuote(); setInterval(()=>{if(!document.hidden)loadQuote()},60000);
+</script></body></html>
