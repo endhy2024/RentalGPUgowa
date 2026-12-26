@@ -2815,4 +2815,6 @@ setInterval(()=>{
 <script>
 setInterval(()=>{try{if(document.body.classList.contains('full')&&typeof render==='function')render()}catch(_){}},4000);
 </script>
+<style>.sl-keep{display:block!important;visibility:visible!important}</style>
+<script id="slfix">setInterval(()=>{const c=document.getElementById('monCard');if(!c||!document.body.classList.contains('full'))return;c.querySelectorAll('button').forEach(b=>{if(!b.textContent.includes('Monitor container'))return;for(let e=b;e&&e!==c;e=e.parentElement)e.classList.add('sl-keep')})},800);</script>
 </body></html>
