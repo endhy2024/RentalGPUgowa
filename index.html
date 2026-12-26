@@ -870,7 +870,7 @@ window.__renderPemodal=function(){
  +'<div class="stg-r"><span>Total pemodal</span><b>'+list.length+' orang</b></div>'
  +'<div class="stg-r"><span>Total modal</span><b class="g">'+tot.toLocaleString('id-ID')+' USDT</b></div>'
  +list.map(x=>'<div class="stg-r"><span>'+(x.foto?'<img src="'+esc(x.foto)+'" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px">':'')+esc(x.nama)+' · sejak '+esc(x.tanggal)+'</span><b>'+Number(x.modal).toLocaleString('id-ID')+' USDT</b></div>').join('')
- +'<div class="sub">Tambah/hapus pemodal lewat VPS: python3 /root/pemodal.py tambah</div>';
+ +list.map(x=>'<div class="stg-r"><span>Pending '+esc(x.nama)+' · Siklus 01 Binance</span><b>'+Number(x.pending_balance_usdt||x.bunga||0).toLocaleString('id-ID')+' USDT · '+(x.pending_terverifikasi?'✅':'⏳ 5 hari kerja')+'</b></div><div class="stg-r"><span>Pending '+esc(x.nama)+' · Siklus 02 Salad</span><b>'+Number((x.tahap2_salad||{}).pending_balance_usd||0).toLocaleString('id-ID')+' USD · '+(((x.tahap2_salad||{}).pending_terverifikasi)?'✅':'⏳ 5 hari kerja')+'</b></div><div class="stg-r"><span>Pending '+esc(x.nama)+' · Siklus 03 SafeTrade</span><b>'+Number((x.tahap3_safetrade||{}).pending_balance_usdt||(x.tahap3_safetrade||{}).porsi_anda_usdt||0).toLocaleString('id-ID')+' USDT · '+(((x.tahap3_safetrade||{}).pending_terverifikasi)?'✅':'⏳ 5 hari kerja')+'</b></div>').join('')+'<div class="sub">Tambah/hapus pemodal lewat VPS: python3 /root/pemodal.py tambah</div>';
 };
 setInterval(()=>{if(window.__pengelola)window.__renderPemodal()},3000);
 </script>
