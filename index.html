@@ -1020,7 +1020,7 @@ setInterval(()=>{if($('tpAuto').checked&&!document.hidden)check()},60000);
 
 <script>
 const CFG={videos:[['Cara sewa GPU di Salad','video-salad.mp4'],['Cara menambang PRL (pool & wallet)','video-pool.mp4'],['Deposit sampai withdraw','video-exchange.mp4']],nama:'Rental GPU Gowa',
-dataUrl:'data.enc.json',
+dataUrl:'',
 waNumber:'6288245093542',
 refs:{salad:'',herominers:'',luckypool:'',
  mexc:'https://s.mexc.fm/referral/gPyUx9szls',
@@ -1338,7 +1338,7 @@ async function invDash(){
  show('<div class="card">Memuat data...</div>');
  try{
   const code=(localStorage.getItem('prlcode')||'').trim().toUpperCase();
-  const r=await fetch('/pemodal.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  const r=await fetch('pemodal.enc.json',{cache:'no-store'});if(!r.ok)throw 0;
   const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   let d=null;
@@ -1354,9 +1354,9 @@ async function invDash(){
   const sr=(k,v,g)=>'<div class="stg-r"><span>'+k+'</span><b'+(g?' class="g"':'')+'>'+v+'</b></div>';
   show('<div class="pv-dash-head"><img class="pv-dash-coin" src="icon-512.png" alt="Koin ReGo"><div class="pv-dash-ava">'+(d.foto?'<img src="'+String(d.foto).replace(/[<>"']/g,'')+'" alt="Foto pemodal">':String(d.nama||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</div><div><div class="pv-dash-name">'+esc(d.nama||'Pemodal')+'</div><div class="pv-dash-sub">Dashboard Pemodal · ReGo Rental GPU Gowa</div></div></div>'
   +(d.status?'<div class="card">'+esc(d.status)+'</div>':'')
-  +stg('logo.png','Siklus 01 · Binance','Deposit & Earn Flexible USDT',sr('Deposit sejak '+esc(d.tanggal),n(d.modal))+sr('APR Binance Earn',Number(d.apr).toLocaleString('id-ID')+'%')+sr('Akumulasi bunga',n(d.bunga),1))
-  +(d.tahap2_salad?stg('logo-salad.png','Siklus 02 · Solflare / Salad','Sewa GPU & kredit',sr('Kredit Salad','$'+Number(d.tahap2_salad.kredit_usd||0).toLocaleString('id-ID'))+sr('GPU aktif',(d.tahap2_salad.gpu_aktif||0)+' GPU')+sr('Sewa per hari','$'+Number(d.tahap2_salad.sewa_hari_usd||0).toLocaleString('id-ID'))):'')
-  +(d.tahap3_safetrade?stg('logo-safetrade.png','Siklus 03 · SafeTrade / Bot Grid','Hasil mining & bot (paper)',d.tahap3_safetrade.bot.map(b=>sr('Bot '+b.koin+' · '+b.siklus+' siklus',n(b.hasil_usdt))).join('')+sr('Total hasil bot',n(d.tahap3_safetrade.hasil_bot_usdt),1)+sr('Porsi Anda',n(d.tahap3_safetrade.porsi_anda_usdt),1)):'')
+  +stg('logo.png','Siklus 01 · Binance','Deposit & Earn Flexible USDT',sr('Deposit sejak '+esc(d.tanggal),n(d.modal))+sr('APR Binance Earn',Number(d.apr).toLocaleString('id-ID')+'%')+sr('Akumulasi bunga',n(d.bunga),1)+sr('Pending balance · verifikasi 5 hari kerja',n(d.pending_balance_usdt||d.bunga)) +sr('Status verifikasi',d.pending_terverifikasi?'✅ Terverifikasi':'⏳ Menunggu konfirmasi'))
+  +(d.tahap2_salad?stg('logo-salad.png','Siklus 02 · Solflare / Salad','Sewa GPU & kredit',sr('Kredit Salad','$'+Number(d.tahap2_salad.kredit_usd||0).toLocaleString('id-ID'))+sr('GPU aktif',(d.tahap2_salad.gpu_aktif||0)+' GPU')+sr('Sewa per hari','$'+Number(d.tahap2_salad.sewa_hari_usd||0).toLocaleString('id-ID'))+sr('Pending balance · verifikasi 5 hari kerja','$'+Number(d.tahap2_salad.pending_balance_usd||0).toLocaleString('id-ID'))+sr('Status verifikasi',d.tahap2_salad.pending_terverifikasi?'✅ Terverifikasi':'⏳ Menunggu konfirmasi')):'')
+  +(d.tahap3_safetrade?stg('logo-safetrade.png','Siklus 03 · SafeTrade / Bot Grid','Hasil mining & bot (paper)',d.tahap3_safetrade.bot.map(b=>sr('Bot '+b.koin+' · '+b.siklus+' siklus',n(b.hasil_usdt))).join('')+sr('Total hasil bot',n(d.tahap3_safetrade.hasil_bot_usdt),1)+sr('Porsi Anda',n(d.tahap3_safetrade.porsi_anda_usdt),1)+sr('Pending balance · verifikasi 5 hari kerja',n(d.tahap3_safetrade.pending_balance_usdt||d.tahap3_safetrade.porsi_anda_usdt))+sr('Status verifikasi',d.tahap3_safetrade.pending_terverifikasi?'✅ Terverifikasi':'⏳ Menunggu konfirmasi')):'')
   +stg('icon-512.png','Siklus 04 · Fee & Profit','Pengelola & pemodal',sr('Fee pengelola 10% dari bunga',n(d.fee_pengelola))+sr('Saldo bersih Anda',n(d.aset_bersih),1)+(d.tahap4_fee_profit?sr('Profit bersih',n(d.tahap4_fee_profit.profit_bersih_usdt),1)+sr('Saldo bersih + bot',n(d.tahap4_fee_profit.saldo_bersih_usdt),1):''))
   +'<div class="card">Perhitungan dari deposit dan APR Binance (APR dapat berubah). Hasil bot masih paper/simulasi. Diperbarui '+esc(d.diperbarui)+'</div>');
  }catch(_){show('<div class="card">Data belum bisa dimuat. Coba lagi nanti.</div>')}
@@ -1531,7 +1531,7 @@ async function unlock(code,auto){
  code=code.trim().toUpperCase();$('ss').textContent='memeriksa...';{const mm=$('memMsg');if(mm){mm.textContent='Memeriksa kode...';mm.className='mem-msg';mm.hidden=false}}
  try{const pr=await fetch('pengelola.enc.json',{cache:'no-store'});if(pr.ok){const PJ=await pr.json();const pm=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.toLowerCase()),'PBKDF2',false,['deriveKey']);const pk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(PJ.salt),iterations:600000,hash:'SHA-256'},pm,{name:'AES-GCM',length:256},false,['decrypt']);const PD=JSON.parse(td(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(PJ.iv)},pk,b64(PJ.ct))));full=true;INVW={n:'PENGELOLA'};info='Pengelola aktif';window.__pengelola=PD;try{localStorage.setItem('prlcode',code)}catch(_){}setWm('PENGELOLA');document.body.classList.add('full');document.body.classList.remove('inv');$('ss').textContent=info;$('sub1').textContent='Semua GPU terbuka.';render();return}}
  catch(_){}
- try{const r=await fetch('/'+CFG.dataUrl+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 'data';const T=await r.text();if(T.trim()[0]!=='{')throw new SyntaxError(r.url.split('?')[0]+' | '+((T.match(/<title>([^<]*)/i)||[])[1]||T.slice(0,60)));const J=JSON.parse(T);
+ try{const r=await fetch(CFG.dataUrl,{cache:'no-store'});if(!r.ok)throw 'data';const J=await r.json();
   const e=J.subs.find(s=>s.id===code.split('-')[0]);if(!e)throw 'kode';
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -1545,7 +1545,7 @@ async function unlock(code,auto){
  }catch(e){full=false;RENT={...DEMO};setWm('');
   const nm=e&&e.name,rs=typeof e==='string'?e:(nm==='TypeError'||nm==='SyntaxError'?'data':'');
   if(rs!=='data'){try{localStorage.removeItem('prlcode')}catch(_){}}
-  const msg={data:'Data belum termuat ['+(e&&e.message||e)+']',kode:'Kode tidak dikenal',exp:'Kode kedaluwarsa'}[rs]||'Kode salah atau tidak berlaku';
+  const msg={data:'Data belum termuat, buka lewat alamat https',kode:'Kode tidak dikenal',exp:'Kode kedaluwarsa'}[rs]||'Kode salah atau tidak berlaku';
   info=auto?(rs==='exp'?'Kode kedaluwarsa':rs==='data'?'Data gagal dimuat, buka lewat alamat https':''):msg}
  document.body.classList.toggle('full',full);{const iv=full&&code.startsWith('INV');document.body.classList.toggle('inv',iv);if(iv){if(COIN!=='PRL')setCoin('PRL');invDash()}}$('ss').textContent=info;{const mm=$('memMsg');if(mm){mm.textContent=full||auto?'':info;mm.className='mem-msg err';mm.hidden=!mm.textContent}}$('sub1').textContent=full?'Semua GPU terbuka.':'Demo gratis 2 GPU. Buka semua dengan kode akses.';render();
 }
