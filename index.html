@@ -1338,7 +1338,7 @@ async function invDash(){
  show('<div class="card">Memuat data...</div>');
  try{
   const code=(localStorage.getItem('prlcode')||'').trim().toUpperCase();
-  const r=await fetch('pemodal.enc.json',{cache:'no-store'});if(!r.ok)throw 0;
+  const r=await fetch('/pemodal.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
   const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   let d=null;
@@ -1531,7 +1531,7 @@ async function unlock(code,auto){
  code=code.trim().toUpperCase();$('ss').textContent='memeriksa...';{const mm=$('memMsg');if(mm){mm.textContent='Memeriksa kode...';mm.className='mem-msg';mm.hidden=false}}
  try{const pr=await fetch('pengelola.enc.json',{cache:'no-store'});if(pr.ok){const PJ=await pr.json();const pm=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.toLowerCase()),'PBKDF2',false,['deriveKey']);const pk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(PJ.salt),iterations:600000,hash:'SHA-256'},pm,{name:'AES-GCM',length:256},false,['decrypt']);const PD=JSON.parse(td(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(PJ.iv)},pk,b64(PJ.ct))));full=true;INVW={n:'PENGELOLA'};info='Pengelola aktif';window.__pengelola=PD;try{localStorage.setItem('prlcode',code)}catch(_){}setWm('PENGELOLA');document.body.classList.add('full');document.body.classList.remove('inv');$('ss').textContent=info;$('sub1').textContent='Semua GPU terbuka.';render();return}}
  catch(_){}
- try{const r=await fetch(CFG.dataUrl,{cache:'no-store'});if(!r.ok)throw 'data';const J=await r.json();
+ try{const r=await fetch('/'+CFG.dataUrl+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 'data';const T=await r.text();if(T.trim()[0]!=='{')throw new SyntaxError(r.url.split('?')[0]+' | '+((T.match(/<title>([^<]*)/i)||[])[1]||T.slice(0,60)));const J=JSON.parse(T);
   const e=J.subs.find(s=>s.id===code.split('-')[0]);if(!e)throw 'kode';
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
