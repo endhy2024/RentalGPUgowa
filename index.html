@@ -1545,7 +1545,7 @@ async function unlock(code,auto){
  }catch(e){full=false;RENT={...DEMO};setWm('');
   const nm=e&&e.name,rs=typeof e==='string'?e:(nm==='TypeError'||nm==='SyntaxError'?'data':'');
   if(rs!=='data'){try{localStorage.removeItem('prlcode')}catch(_){}}
-  const msg={data:'Data belum termuat, buka lewat alamat https',kode:'Kode tidak dikenal',exp:'Kode kedaluwarsa'}[rs]||'Kode salah atau tidak berlaku';
+  const msg={data:'Data belum termuat ['+(e&&e.message||e)+']',kode:'Kode tidak dikenal',exp:'Kode kedaluwarsa'}[rs]||'Kode salah atau tidak berlaku';
   info=auto?(rs==='exp'?'Kode kedaluwarsa':rs==='data'?'Data gagal dimuat, buka lewat alamat https':''):msg}
  document.body.classList.toggle('full',full);{const iv=full&&code.startsWith('INV');document.body.classList.toggle('inv',iv);if(iv){if(COIN!=='PRL')setCoin('PRL');invDash()}}$('ss').textContent=info;{const mm=$('memMsg');if(mm){mm.textContent=full||auto?'':info;mm.className='mem-msg err';mm.hidden=!mm.textContent}}$('sub1').textContent=full?'Semua GPU terbuka.':'Demo gratis 2 GPU. Buka semua dengan kode akses.';render();
 }
