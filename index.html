@@ -2762,7 +2762,7 @@ const COIN_LOGO={
 [['PRL','Pearl (PRL)','wallet-pearlet.webp'],['QTC','Quantus (QTC)','logo-quantus.png'],['NEB','NEB','logo-neb.png'],['NOID','NOID','logo-noid.png']].forEach(([c,t,img])=>{
  const b=document.createElement('button');b.type='button';
  const im=document.createElement('img');im.src=img;im.alt='';im.onerror=()=>{im.onerror=()=>im.remove();if(COIN_LOGO[c])im.src=COIN_LOGO[c];else im.remove()};
- const lv=document.createElement('span');lv.textContent='\u25CF LIVE';lv.style.cssText='margin-left:6px;font-size:10px;font-weight:700;color:#22c55e;letter-spacing:.5px';b.append(im,document.createTextNode(t),lv);b.onclick=()=>setCoin(c);sw.appendChild(b);btns[c]=b});
+ const lv=document.createElement('span');lv.textContent='\u25CF LIVE';lv.style.cssText='margin-left:6px;font-size:10px;font-weight:700;color:#22c55e;letter-spacing:.5px';const rs=document.createElement('span');rs.textContent='RASIO';rs.style.cssText='margin-left:6px;font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.5px';b.append(im,document.createTextNode(t),lv,rs);b.onclick=()=>setCoin(c);sw.appendChild(b);btns[c]=b});
 // tombol koin yang sama di kartu Siklus 02
 const sw2=$('coinSwGpu');
 if(sw2)Object.entries(btns).forEach(([c,b])=>{const d=b.cloneNode(true);d.dataset.c=c;d.onclick=()=>setCoin(c);const im=d.querySelector('img');if(im)im.onerror=()=>{im.onerror=()=>im.remove();if(COIN_LOGO[c])im.src=COIN_LOGO[c];else im.remove()};sw2.appendChild(d)});
