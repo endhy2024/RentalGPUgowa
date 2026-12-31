@@ -2163,6 +2163,10 @@ function heroMon(p,o){o=o||{coin:'PRL',nm:'Pearl',host:'https://pearl.herominers
    grid.append(cell('Hashrate sekarang',hsFmt(st.hashrate||st.currentHashrate||0)),cell('Hashrate 1 jam',hsFmt(st.hashrate_1h||0)),cell('Hashrate 6 jam',hsFmt(st.hashrate_6h||0)),cell('Hashrate 24 jam',hsFmt(st.hashrate_24h||0)));
    const ls=tsOf(st);
    grid.append(cell('Share terakhir',ago(ls)),cell('Worker',String(ws.length)));
+   const units=Number((j.config&&j.config.coinUnits)||100000000),bal=Number(st.balance||0)/units,paid=Number(st.paid||0)/units;
+   grid.append(cell('Pendapatan PRL belum dibayar',bal.toFixed(3)+' PRL'),cell('Total PRL sudah dibayar',paid.toFixed(3)+' PRL'));
+   const pays=Array.isArray(j.payments)?j.payments:[];
+   if(pays.length){const lp=pays[0],amt=Number(lp.amount||lp[1]||0)/units,tm=Number(lp.time||lp.timestamp||lp[0]||0);grid.append(cell('Pembayaran terakhir',amt.toFixed(3)+' PRL'),cell('Waktu pembayaran',tm?new Date(tm<1e12?tm*1000:tm).toLocaleString('id-ID'):'-'))}
    out.appendChild(grid);
    const activeWs=ws.filter(w=>{const t=tsOf(w),on=t&&Date.now()-t<600000,h=hsOf(w);return on&&h>0;});
    const hiddenCount=ws.length-activeWs.length;
