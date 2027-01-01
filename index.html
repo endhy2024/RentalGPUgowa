@@ -1738,7 +1738,7 @@ const apMs=document.createElement('input');apMs.type='checkbox';const apMsLb=mk(
  hlLb.style.cssText='display:block;line-height:2.1';hlAu.style.cssText='vertical-align:middle;margin-right:6px';
  hlOut.textContent='';
  const hlWrap=mk('div');hlWrap.style.cssText='border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:2px';hlWrap.append(hlHead,hlLb,hlOut);ap.insertBefore(hlWrap,apOut);
- apMs.checked=true;try{apAu.checked=localStorage.getItem('salAutoGpu')==='1';hlAu.checked=localStorage.getItem('salAutoHeal')==='1'}catch(_){}
+ apMs.checked=true;apAu.checked=false;hlAu.checked=false;try{localStorage.setItem('salAutoGpu','0');localStorage.setItem('salAutoHeal','0')}catch(_){}
  const HAT={};let lastAn=[];
  hlPct.onchange=()=>{const v=Math.min(95,Math.max(10,parseFloat(hlPct.value)||60));hlPct.value=v;lsSet('salHealPct',String(v))};
  hlAu.onchange=()=>{if(hlAu.checked&&!confirm('Aktifkan auto pulihkan?\n\nSelama halaman ini terbuka, instance yang hashrate live-nya di bawah ambang selama 15 menit akan di-recreate (pindah ke mesin lain, mining terputus sebentar). Pastikan alamat Pearl sudah diisi di Monitor Pearl supaya hashrate pool terbaca. Pilihan ini disimpan di browser ini.'))hlAu.checked=false;try{localStorage.setItem('salAutoHeal',hlAu.checked?'1':'0')}catch(_){}};
